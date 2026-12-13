@@ -61,6 +61,13 @@
       source: "https://commons.wikimedia.org/wiki/File:QCPM8893_02.jpg",
       position: "center"
     },
+    "vhf-uhf-15w-pa": {
+      src: "/assets/images/projects/vhf-uhf-15w-pa/pcb-3d-render.png",
+      alt: "3D top and bottom render of the 2-layer 0.8 mm FR-4 70-540 MHz dual-band RF power amplifier PCB",
+      credit: "Cem Sondur · VHF-UHF-15W-PA project archive",
+      source: "https://github.com/csondurr/VHF-UHF-15W-PA",
+      position: "center"
+    },
     "cem-computable-electromagnetic-medium": {
       src: "https://commons.wikimedia.org/wiki/Special:FilePath/Split-ring_resonator_array_10K_sq_nm.jpg?width=1400",
       alt: "Physical split-ring resonator metamaterial array constructed on fiberglass circuit boards",

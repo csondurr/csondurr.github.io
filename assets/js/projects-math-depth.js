@@ -79,5 +79,21 @@ window.PROJECT_MATH_DEPTH={
     "meaning": "This is the nominal uncoded MATLAB model rate, excluding coding, synchronization, MAC overhead and retransmission.",
     "verification": "Treat 200 zero-observed-error packet trials as a finite numerical observation, not as proven network availability."
   }
+],
+"vhf-uhf-15w-pa":[
+  {
+    "title": "Rollett unconditional stability criterion",
+    "latex": "K=\\frac{1-|S_{11}|^2-|S_{22}|^2+|\\Delta|^2}{2|S_{12}S_{21}|}>1,\\qquad |\\Delta|=|S_{11}S_{22}-S_{12}S_{21}|<1",
+    "variables": "S_ij are the two-port scattering parameters of the complete 3-stage RF cascade.",
+    "meaning": "Guarantees that no passive source or load impedance can induce small-signal oscillation across the 70–540 MHz operating band.",
+    "verification": "Verified K >= 11.16 across Band 1 and K >= 18.29 across Band 2 in Keysight ADS 2025; physical stability is confirmed via VNA and 10 MHz–3 GHz spectrum analyzer sweeps during ATP."
+  },
+  {
+    "title": "Thermal dissipation ceiling",
+    "latex": "P_{\\rm diss,max}\\le\\frac{T_{j,{\\rm max}}-T_a}{\\theta_{JC}+\\theta_{CS}+\\theta_{SA}}",
+    "variables": "T_j,max is maximum rated junction temperature, T_a is ambient temperature, and θ terms represent the series thermal path to ambient.",
+    "meaning": "Links RF drain efficiency directly to heatsink sizing and enforces insulator-free source-tab mounting to maintain safe continuous-wave junction temperatures.",
+    "verification": "Validated analytically with 30% derating margin and closed experimentally via thermal imaging during Step 6 of the hardware ATP."
+  }
 ]
 };

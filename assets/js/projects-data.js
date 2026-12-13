@@ -1010,10 +1010,58 @@ window.PROJECTS = [
     "Antenna Theory",
     "Mechanical CAD"
   ],
-  "related": [
-    "lpda-antenna",
-    "vivaldi-antenna-balun",
-    "entropy-vna"
-  ]
-}
+    "related": [
+      "lpda-antenna",
+      "vivaldi-antenna-balun",
+      "entropy-vna"
+    ]
+  },
+  {
+    "order": 20,
+    "id": "PRJ-20",
+    "slug": "vhf-uhf-15w-pa",
+    "title": "VHF-UHF-15W-PA",
+    "subtitle": "70–540 MHz Dual-Band 15 W-Class RF Power Amplifier",
+    "category": "RF Power Electronics",
+    "group": "rf",
+    "period": "December 2026",
+    "status": "Fabrication release",
+    "visual": "pa",
+    "github": "https://github.com/csondurr/VHF-UHF-15W-PA",
+    "summary": "A cost-optimized, 3-stage, dual-band wideband RF power amplifier covering 70–540 MHz at 10–13 W CW directly from low-level SDR drives (0 to +5 dBm), combining a broadband 70–240 MHz stage and a 100% ferrite-free 240–540 MHz stage on a 2-layer 0.8 mm FR-4 PCB.",
+    "metrics": [
+      { "value": "70–540 MHz", "label": "Continuous coverage" },
+      { "value": "10.2–13.0 W", "label": "ADS verified CW output" },
+      { "value": "K ≥ 11.16", "label": "Unconditional stability" },
+      { "value": "0 / 0", "label": "ERC & DRC errors / warnings" }
+    ],
+    "mission": "Deliver a practical, SDR-ready 10–15 W wideband VHF/UHF power amplifier on the lowest-cost 2-layer PCB stackup without sacrificing unconditional stability, thermal headroom, or harmonic discipline across nearly three octaves of operation.",
+    "challenge": "Forcing a single low-voltage (12.5 V) RF MOSFET and binocular ferrite transformer across 70–540 MHz violates Bode-Fano matching limits, introduces severe leakage-inductance drain voltage spikes above 150 MHz, and degrades crossover performance under passive diplexer load-pull.",
+    "formula": "PAE = (Pout − Pin) / PDC × 100%,   K > 1 and |Δ| < 1",
+    "architecture": [
+      { "title": "Integrated 2-stage SDR driver", "text": "Elevates 0 to +5 dBm low-level SDR or generator inputs through a +5 V wideband pre-driver, interstage stabilization pad, and +7.2 V 1 W driver stage with <= -23 dB input return loss." },
+      { "title": "Band 1 (70–240 MHz)", "text": "Broadband transformer-coupled Class AB final stage incorporating resistive-inductive gain flattening and drain-to-gate negative feedback for flat gain and unconditional stability." },
+      { "title": "Band 2 (240–540 MHz, Ferrite-Free)", "text": "100% ferrite-free multi-section air-core reactive output network eliminating core heating while achieving -37 to -94 dBc intrinsic 2nd and 3rd harmonic suppression." },
+      { "title": "Cold-switching, protection & fail-safe bias", "text": "Cold-switched RF relays interlock band selection to PTT=OFF; cascaded DC regulation, reverse-polarity P-MOSFET, TVS surge suppression, EMI Pi-filtering, Gate-to-GND fail-safe pull-downs, and heatsink-mounted thermal tracking protect the hardware." }
+    ],
+    "methods": [
+      { "title": "Dual-band architecture trade-off", "text": "Compared passive 5th-order Butterworth LC diplexer combining against cold-switched RF relays in nonlinear Harmonic Balance; relays eliminated 240 MHz crossover load-pull and peak drain voltage overshoot." },
+      { "title": "Nonlinear ADS 2025 verification", "text": "Validated the complete 3-stage cascade using finite-Q passives, realistic transformer coupling, S-parameter sweeps (70–540 MHz), and 5th-order Harmonic Balance across six spot frequencies (70, 144, 240, 350, 433, 520 MHz)." },
+      { "title": "Independent Red-Team PDR/CDR reviews", "text": "Adversarial reviews enforced drain voltage/current SOA margins, C0G/NP0 RF-path capacitors, cascaded LDO thermal derating, cold-switching interlocks, and fail-safe bias pull-downs prior to layout sign-off." },
+      { "title": "2-layer 0.8 mm FR-4 RF layout", "text": "Engineered a 145 × 90 mm, 2-layer 0.8 mm FR-4 (2 oz Cu) board with 1.48 mm controlled 50 Ω microstrip lines, 45° mitered bends, strict RF/DC zoning, >99% unbroken bottom GND plane, and 291 λ/20 stitching vias." }
+    ],
+    "results": [
+      "Full 3-stage cascade achieved 41.8–46.6 dB small-signal gain, S11 <= -23.0 dB, and unconditional stability (K >= 11.16) across 70–540 MHz in Keysight ADS 2025.",
+      "5th-order Harmonic Balance delivered 10.21–13.02 W CW output with 45.8–66.5% total system PAE across 70, 144, 240, 350, 433, and 520 MHz while keeping all devices strictly within Vdss and Id limits.",
+      "The ferrite-free Band 2 network achieved -37.1 to -64.5 dBc 2nd harmonic and -63.2 to -93.9 dBc 3rd harmonic suppression intrinsically.",
+      "Final KiCad 9 schematic and 2-layer PCB passed strict ERC and DRC verification with 0 errors, 0 warnings, 0 unconnected pads, and a complete 7-step Acceptance Test Procedure (ATP)."
+    ],
+    "limitations": [
+      "Reported RF power, PAE, and harmonic numbers are nonlinear ADS 2025 simulation results pending physical bench bring-up via the 7-step ATP.",
+      "Over-the-air transmissions in Band 1 (70–240 MHz) require an external sub-band low-pass filter to satisfy regulatory harmonic masks.",
+      "RF relay band transitions must strictly occur under cold-switching (PTT=OFF) to prevent contact arcing."
+    ],
+    "tools": ["Keysight ADS", "KiCad 9", "RF Power Amplifiers", "Harmonic Balance", "2-Layer RF PCB", "Impedance Matching", "Thermal & Fail-Safe Design", "PDR/CDR"],
+    "related": ["100wpa", "rfshield-lpf", "vivaldi-antenna-balun"]
+  }
 ];

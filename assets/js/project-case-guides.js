@@ -163,5 +163,18 @@ window.PROJECT_CASE_GUIDES = Object.freeze({
   "math": "The port reflection coefficient describes impedance mismatch; the radiation pattern and efficiency independently characterize the electromagnetic response. Realized gain includes mismatch and material losses.",
   "evidence": "Full-wave electromagnetic simulation and mechanical CAD documentation",
   "caution": "The published numerical performance has not yet been confirmed by physical prototype measurements."
+},
+"vhf-uhf-15w-pa": {
+  "question": "How can a cost-effective 2-layer FR-4 amplifier deliver 10–13 W across 70–540 MHz directly from a low-level SDR?",
+  "plain": "Instead of forcing one transformer-coupled stage across three octaves, the design pairs a 2-stage wideband SDR driver with two cold-switched final PA paths—a broadband 70–240 MHz stage and a 100% ferrite-free 240–540 MHz stage.",
+  "steps": [
+    "Establish Bode-Fano matching, ferrite flux, and device SOA limits across 70–540 MHz",
+    "Synthesize the 2-stage driver and dual-band final stages in Keysight ADS 2025",
+    "Audit drain voltage margins, fail-safe biasing, thermal derating, and cold-switching via PDR/CDR",
+    "Implement and verify the 2-layer 0.8 mm FR-4 RF PCB to 0 ERC/DRC errors and warnings"
+  ],
+  "math": "Unconditional stability (K > 1), load-line voltage/current headroom, and 0.8 mm microstrip ground-return continuity govern whether a 45 dB cascade amplifies cleanly without oscillating.",
+  "evidence": "Keysight ADS 2025 S-parameter & 5th-order Harmonic Balance verification, Red-Team PDR/CDR, and 0-error/0-warning KiCad 9 fabrication release",
+  "caution": "Published RF power, PAE, and harmonic figures are ADS 2025 simulations pending staged hardware bring-up; Band 1 over-the-air use requires an external sub-band LPF."
 }
 });

@@ -18,5 +18,14 @@ window.PROJECT_MATH={"engram":{"c":"\\mathbf e=\\mathbf H\\mathbf a,\\qquad a_n\
     "\\mathrm{VSWR}=\\frac{1+|\\Gamma|}{1-|\\Gamma|}",
     "G_{\\rm realized}=D\\,\\eta_{\\rm total}"
   ]
+},
+"vhf-uhf-15w-pa":{
+  "c":"{\\rm PAE}=\\frac{P_{\\rm out}-P_{\\rm in}}{P_{\\rm DC}}\\times 100\\%,\\qquad K=\\frac{1-|S_{11}|^2-|S_{22}|^2+|\\Delta|^2}{2|S_{12}S_{21}|}>1",
+  "e":[
+    "G_P=\\frac{P_{\\rm out}}{P_{\\rm in}},\\qquad {\\rm PAE}=\\frac{P_{\\rm out}-P_{\\rm in}}{P_{\\rm DC}}\\times 100\\%",
+    "K=\\frac{1-|S_{11}|^2-|S_{22}|^2+|\\Delta|^2}{2|S_{12}S_{21}|}>1,\\qquad |\\Delta|<1",
+    "V_{d,{\\rm peak}}<V_{DSS,{\\rm max}},\\qquad I_{d,{\\rm peak}}<I_{D,{\\rm max}}",
+    "T_j=T_a+P_{\\rm diss}(\\theta_{JC}+\\theta_{CS}+\\theta_{SA})"
+  ]
 }
 };

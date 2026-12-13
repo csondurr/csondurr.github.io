@@ -1715,5 +1715,65 @@ window.PROJECT_TECHNICAL = {
       "tradeoff": "Band-wide radiation and physical measurements remain separate verification tasks."
     }
   ]
+},
+"vhf-uhf-15w-pa": {
+  "decisions": [
+    {
+      "decision": "Split 70–540 MHz into two cold-switched final PA paths",
+      "rationale": "A single transformer-coupled 12.5 V MOSFET stage suffers from Bode-Fano matching degradation and severe leakage-inductance drain voltage spikes above 150 MHz.",
+      "tradeoff": "Adds two cold-switched RF relays and band-select logic, but unlocks 10–13 W continuous coverage with safe Vdss margins and a 100% ferrite-free upper band."
+    },
+    {
+      "decision": "Replace passive LC diplexer with cold-switched RF relays",
+      "rationale": "Nonlinear ADS Harmonic Balance showed a 240 MHz Butterworth LC diplexer causing reactive load-pull at crossover (dropping power to 6.4 W and pushing peak drain voltage to 30.4 V).",
+      "tradeoff": "Requires strict PTT=OFF cold-switching interlocks, but guarantees flat crossover power and disables DC bias on the inactive stage."
+    },
+    {
+      "decision": "Select 0.8 mm 2-layer FR-4 (2 oz Cu) instead of 1.6 mm or 4-layer",
+      "rationale": "Halves ground-via inductance at 540 MHz and yields a 1.48 mm 50 Ω microstrip width that mates cleanly with SMD RF pads at standard 2-layer fabrication cost.",
+      "tradeoff": "Requires disciplined >99% continuous bottom GND plane routing and strict RF/DC zoning rather than relying on buried inner ground layers."
+    }
+  ],
+  "theory": [
+    {
+      "equation": "Gp = Pout/Pin,   PAE = (Pout − Pin)/PDC × 100%",
+      "explanation": "Total system PAE accounts for all three active stages—pre-driver, 1 W driver, and active final MOSFET—connecting RF output directly to DC current draw and thermal dissipation.",
+      "title": "Cascade gain and system PAE",
+      "variables": "Pin is 0 to +5 dBm SDR drive; Pout is 10.2–13.0 W CW output; PDC is total DC input power across all active rails.",
+      "why": "High cascade gain (41.8–46.6 dB) must be paired with verified nonlinear efficiency so thermal dissipation remains within safe heatsink limits."
+    },
+    {
+      "equation": "K = (1 − |S11|² − |S22|² + |Δ|²) / (2|S12 S21|) > 1,   |Δ| < 1",
+      "explanation": "A 45 dB wideband cascade can easily self-oscillate if reverse isolation, interstage attenuation, or drain-to-gate feedback is neglected. Unconditional stability is verified across the full band.",
+      "title": "Unconditional cascade stability",
+      "variables": "Sij are two-port S-parameters of the full 3-stage cascade; Δ = S11 S22 − S12 S21.",
+      "why": "Achieving K >= 11.16 with S11 <= -23 dB ensures stable operation prior to large-signal Harmonic Balance and bench power bring-up."
+    },
+    {
+      "equation": "Vd,peak < VDSS,max (30 V),   Id,peak < ID,max (4 A)",
+      "explanation": "Low-voltage RF MOSFETs have tight drain breakdown ceilings. Nonlinear load-line verification under realistic finite-Q passives and transformer coupling checks both internal drain voltage and peak current.",
+      "title": "Nonlinear safe operating area (SOA)",
+      "variables": "Vd,peak and Id,peak are time-domain peak internal drain voltage and current from 5th-order Harmonic Balance.",
+      "why": "Small-signal matching alone cannot detect harmonic drain voltage peaking that destroys RF MOSFETs on first power-up."
+    },
+    {
+      "equation": "Tj = Ta + Pdiss(θJC + θCS + θSA)",
+      "explanation": "Direct insulator-free mounting of grounded source tabs onto an aluminum heatsink minimizes case-to-sink thermal resistance, while cascaded DC regulation prevents linear regulator thermal runaway.",
+      "title": "Thermal derating and heat path",
+      "variables": "Tj and Ta are junction and ambient temperatures; θJC, θCS, and θSA form the series thermal resistance to ambient.",
+      "why": "Continuous-wave 10–13 W operation requires both RF power devices and linear regulators to stay well within thermal derating margins."
+    }
+  ],
+  "workDone": [
+    "Analytical Bode-Fano, load-line, and ferrite flux-saturation studies established why forcing a single 12.5 V MOSFET transformer stage across 70–540 MHz is physically untenable, motivating a dual-band switched final stage paired with an integrated 2-stage SDR driver.",
+    "The complete 3-stage cascade was synthesized and verified in Keysight ADS 2025 using finite-Q passive models, S-parameter stability sweeps, and 6-point 5th-order Harmonic Balance simulations across 70–520 MHz, confirming 10.2–13.0 W output, 45.8–66.5% PAE, K >= 11.16, and full semiconductor SOA compliance.",
+    "Following independent PDR and CDR Red-Team audits, the hardware was implemented on a 145 × 90 mm, 2-layer 0.8 mm FR-4 (2 oz Cu) PCB in KiCad 9 with controlled 1.48 mm 50 Ω microstrip routing, >99% continuous bottom GND plane, 291 stitching vias, self-contained local CAD libraries, 0 ERC/DRC errors and warnings, and a 7-step ATP."
+  ],
+  "workflow": [
+    { "title": "Define wideband & budget bounds", "text": "Establish 70–540 MHz coverage, 0 to +5 dBm SDR drive, 10–15 W CW output, and 2-layer FR-4 cost constraints." },
+    { "title": "Verify full cascade in ADS 2025", "text": "Run S-parameter stability sweeps and 5th-order Harmonic Balance across 70, 144, 240, 350, 433, and 520 MHz." },
+    { "title": "Conduct Red-Team PDR/CDR audits", "text": "Enforce Vdss/Id margins, C0G RF-path dielectrics, cascaded LDO derating, fail-safe pull-down bias, and cold-switching interlocks." },
+    { "title": "Execute 2-layer RF PCB & 0-defect gate", "text": "Complete linear 50 Ω microstrip layout, continuous bottom GND stitching, 0-error/0-warning ERC & DRC, and 7-step ATP." }
+  ]
 }
 };
