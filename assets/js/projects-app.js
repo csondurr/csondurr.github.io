@@ -63,8 +63,8 @@
       position: "center"
     },
     "vhf-uhf-15w-pa": {
-      src: "/assets/images/projects/vhf-uhf-15w-pa/pcb-3d-render.png",
-      alt: "3D top and bottom render of the 2-layer 0.8 mm FR-4 70-540 MHz dual-band RF power amplifier PCB",
+      src: "/assets/images/projects/vhf-uhf-15w-pa/pcb-cover-3d.png",
+      alt: "High-resolution 3D raytraced render of the 2-layer 0.8 mm FR-4 70-540 MHz dual-band RF power amplifier PCB",
       credit: "Cem Sondur · VHF-UHF-15W-PA project archive",
       source: "https://github.com/csondurr/VHF-UHF-15W-PA",
       position: "center"
