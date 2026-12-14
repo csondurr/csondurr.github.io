@@ -69,6 +69,13 @@
       source: "https://github.com/csondurr/VHF-UHF-15W-PA",
       position: "center"
     },
+    "cm-pass-6g-fr3-antenna": {
+      src: "/assets/images/projects/cm-pass-6g-fr3-antenna/cover.jpg",
+      alt: "6G FR3 passive chiral-metasurface dielectric pinching-antenna clamp concept render",
+      credit: "Cem Sondur · CM-PASS 6G FR3 project archive",
+      source: "https://github.com/csondurr/CM-PASS-6G-FR3-Antenna",
+      position: "center"
+    },
     "cem-computable-electromagnetic-medium": {
       src: "https://commons.wikimedia.org/wiki/Special:FilePath/Split-ring_resonator_array_10K_sq_nm.jpg?width=1400",
       alt: "Physical split-ring resonator metamaterial array constructed on fiberglass circuit boards",
