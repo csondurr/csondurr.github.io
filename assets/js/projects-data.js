@@ -1063,5 +1063,52 @@ window.PROJECTS = [
     ],
     "tools": ["Keysight ADS", "KiCad 9", "RF Power Amplifiers", "Harmonic Balance", "2-Layer RF PCB", "Impedance Matching", "Thermal & Fail-Safe Design", "PDR/CDR"],
     "related": ["100wpa", "rfshield-lpf", "vivaldi-antenna-balun"]
+  },
+  {
+    "order": 21,
+    "id": "PRJ-21",
+    "slug": "cm-pass-6g-fr3-antenna",
+    "title": "CM-PASS 6G FR3 Antenna",
+    "subtitle": "10–12 GHz Chiral-Metasurface Dielectric Pinching Antenna",
+    "category": "Antenna Engineering",
+    "group": "antenna",
+    "period": "December 2026",
+    "status": "Prototype fabrication in progress",
+    "visual": "aperture",
+    "github": "https://github.com/csondurr/CM-PASS-6G-FR3-Antenna",
+    "summary": "A fully passive, zero-DC-power 6G FR3 (10–12 GHz) dielectric pinching-antenna system using detachable chiral metasurface clips on an Al-6061-backed PTFE waveguide to achieve direct linear-to-circular polarization conversion, mechanical LHCP/RHCP reversal, and loss-compensated multi-clip radiation.",
+    "metrics": [
+      { "value": "10–12 GHz", "label": "6G FR3 operating band" },
+      { "value": "0.81 dB", "label": "Broadside axial ratio (11 GHz)" },
+      { "value": "+8.18 dBic", "label": "3-clip CP realized gain" },
+      { "value": "0 W DC", "label": "Passive LHCP <-> RHCP flip" }
+    ],
+    "mission": "CM-PASS addresses four fundamental electromagnetic limitations of existing pinching-antenna systems (PASS): linear-only polarization, lack of passive polarization control, periodic open-stopband reflections with bidirectional radiation loss, and downstream power starvation in cascaded multi-clip deployments.",
+    "challenge": "Conventional dielectric pinching clips leak only the waveguide's linear mode, causing severe polarization-mismatch nulls under 3D user or UAV rotation, while periodic broadside elements reflect in phase and degrade return loss. Achieving high-purity circular polarization, low reflection, and unidirectional broadside gain simultaneously using real lossy commercial materials requires tightly coupled waveguide, reflector, and chiral-resonator engineering.",
+    "formula": "S11 <= -16.5 dB,  AR = 0.81–2.13 dB,  XPD = 18.3–26.7 dB",
+    "architecture": [
+      { "title": "Dielectric image guide (DIG) feeder", "text": "A low-loss commercial Virgin PTFE dielectric waveguide mounted on an Aluminum 6061-T6 backing reflector guides the fundamental mode while forcing unidirectional broadside radiation and eliminating back-hemisphere loss." },
+      { "title": "Detachable chiral metasurface clips", "text": "Single-layer Rogers RO4350B chiral clips directly convert the linearly polarized guided wave into circularly polarized broadside radiation. Physically flipping the clip by 180 degrees reverses LHCP and RHCP with exact symmetry and zero active components." },
+      { "title": "Open-stopband suppression & graded cascading", "text": "Asymmetric inter-clip spacing, graded coupling across three physically separate clips, and a passive reactive matching collar suppress broadside reflections while equalizing radiated power along the lossy waveguide." },
+      { "title": "Real-world COTS loss modeling", "text": "Full-wave CST Studio Suite 2025 models incorporate commercial dielectric loss tangents, Hammerstad-Jensen rough-copper effective conductivity (Rq = 2.8 um), detached clean ports, -40 dB solver convergence, and full modal S-parameter extraction." }
+    ],
+    "methods": [
+      { "title": "Analytical dispersion & loss-compensated tapering", "text": "Derived single-mode dielectric waveguide dispersion, evanescent decay lengths, Hammerstad-Jensen rough-copper conductivity, and loss-compensated multi-clip coupling laws verified against Chu-Harrington and aperture gain bounds." },
+      { "title": "Full-wave CST Studio Suite 2025 verification", "text": "Simulated single-clip and 3-clip configurations with 13-cpw fine mesh, -40 dB steady-state accuracy, detached clean ports, 9 far-field monitors (10.50–11.50 GHz), and 3D E/H-field monitors." },
+      { "title": "Independent Red-Team & IEEE/IPC standards audit", "text": "Audited against IEEE Std 145-2013, IEEE Std 149-2021, IEEE Std C95.1-2019 RF exposure limits, and IPC-6012 RF PCB guidelines (including 11 GHz surface-finish loss mitigation)." },
+      { "title": "IP-protected technical disclosure", "text": "Published verified electromagnetic performance and figures while withholding exact CAD/CST models, resonator dimensions, and manufacturing BOM/DFM packages during ongoing physical prototyping." }
+    ],
+    "results": [
+      "Single publication CST 2025 model (-40 dB, 13-cpw, detached ports) achieved S11 = -16.53 dB (VSWR = 1.35), 744 MHz continuous -10 dB bandwidth (10.817–11.561 GHz), broadside AR = 0.81 dB, XPD = 26.67 dB, and 62.12% radiation efficiency at 11.00 GHz.",
+      "Matched 3-clip tapered array delivered S11 = -17.54 dB, +8.18 dBic global broadside CP realized gain, AR = 2.13 dB, and XPD = 18.27 dB at 11.25 GHz.",
+      "Mechanical 180-degree clip reversal demonstrated 0.00 dB exact mirror symmetry between LHCP and RHCP across the full 3-clip array with 0 W DC power.",
+      "System-level SWaP-C trade-off showed 6x–10x lower hardware cost than active 11 GHz phased arrays with >17 dB link margin for 256-QAM indoor 6G FR3 links at 5 m range."
+    ],
+    "limitations": [
+      "All reported RF metrics are full-wave CST Studio Suite 2025 simulation results using real lossy COTS material models; physical prototype fabrication has been initiated, with VNA and anechoic-chamber validation planned next.",
+      "Exact resonator geometries, matching-network dimensions, and CST project files are intentionally withheld from the public repository to protect hardware IP."
+    ],
+    "tools": ["CST Studio Suite 2025", "Python", "SymPy", "6G FR3", "Chiral Metasurfaces", "Pinching Antennas", "Dielectric Waveguides", "Circular Polarization"],
+    "related": ["vivaldi-antenna-balun", "lpda-antenna", "engram"]
   }
 ];
