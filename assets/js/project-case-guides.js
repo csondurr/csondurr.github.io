@@ -176,5 +176,18 @@ window.PROJECT_CASE_GUIDES = Object.freeze({
   "math": "Unconditional stability (K > 1), load-line voltage/current headroom, and 0.8 mm microstrip ground-return continuity govern whether a 45 dB cascade amplifies cleanly without oscillating.",
   "evidence": "Keysight ADS 2025 S-parameter & 5th-order Harmonic Balance verification, Red-Team PDR/CDR, and 0-error/0-warning KiCad 9 fabrication release",
   "caution": "Published RF power, PAE, and harmonic figures are ADS 2025 simulations pending staged hardware bring-up; Band 1 over-the-air use requires an external sub-band LPF."
+},
+"minibda-rf-r2": {
+  "question": "How do you architect a single 6-layer bench platform to evaluate six independent LTE DL/UL bi-directional amplifier chains with controlled impedance and telemetry?",
+  "plain": "MiniBDA RF R2 places three pairs of wideband RF chains (intended for B28/B20, B8, and B3) on one 142 × 192 mm 6-layer PCB. Each path cascades a digital step attenuator, three gain blocks, a power amplifier, and a Schottky power detector routed through an analog mux.",
+  "steps": [
+    "Partition the 142 × 192 mm board into six independent wideband paths (J104→J115) with isolated L2/L5 ground planes",
+    "Cascade PE43711B-Z, 3× ADL5611, TQP7M9104, and BAT15-03W detection per path with 74HC4052 muxed telemetry",
+    "Verify the KiCad 9.0.7 schematic and 6-layer PCB to 0 DRC violations, 0 unconnected pads, 0 footprint errors, and 0 ERC errors/warnings",
+    "Package CAM review Gerbers, Excellon drill files, BOM, pick-and-place coordinates, and four CST Studio Suite antenna models"
+  ],
+  "math": "Friis cascaded noise figure, OFDM/LTE PAPR peak-power headroom (+33 dBm peak at +20 dBm avg / 3 dB loss / 10 dB PAPR), and Barkhausen antenna-isolation stability (L_iso > G_BDA + M_stability) govern system viability.",
+  "evidence": "KiCad 9.0.7 CLI DRC/ERC sign-off (0/0), review CAM package, technical review report, and four CST Studio Suite antenna models",
+  "caution": "Design review and quotation stage only — NOT production-released. External duplexers/diplexers, per-band PA matching, shielding cans, and fabricator DFM remain open before live antenna operation."
 }
 });

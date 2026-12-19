@@ -1775,5 +1775,60 @@ window.PROJECT_TECHNICAL = {
     { "title": "Conduct Red-Team PDR/CDR audits", "text": "Enforce Vdss/Id margins, C0G RF-path dielectrics, cascaded LDO derating, fail-safe pull-down bias, and cold-switching interlocks." },
     { "title": "Execute 2-layer RF PCB & 0-defect gate", "text": "Complete linear 50 Ω microstrip layout, continuous bottom GND stitching, 0-error/0-warning ERC & DRC, and 7-step ATP." }
   ]
+},
+"minibda-rf-r2": {
+  "decisions": [
+    {
+      "decision": "Six independent wideband RF paths instead of integrated duplexers on R2",
+      "rationale": "Decouples active RF chain bring-up and PA matching validation from obsolete/high-loss duplexer parts (e.g., Qorvo 856979 EOL, CTS UPD028A insertion loss > 2.2 dB).",
+      "tradeoff": "Requires external band-selective duplexers/diplexers and shielding before any live antenna connection."
+    },
+    {
+      "decision": "6-layer 1.6 mm ENIG stackup with dedicated L2/L5 ground planes",
+      "rationale": "Separates L1 50 Ω RF traces from L3 control/detection and L4 split power while giving QFN/SOT-89 thermal pads short return paths.",
+      "tradeoff": "Higher fabrication cost than 2-layer FR-4 and requires filled/capped via-in-pad confirmation from the PCB house."
+    }
+  ],
+  "theory": [
+    {
+      "equation": "F_total = F1 + (F2 − 1)/G1 + (F3 − 1)/(G1 G2) + …",
+      "explanation": "The first active stage and any loss ahead of it dominate total receiver noise figure. Three cascaded ADL5611 gain blocks add ~66.6 dB nominal small-signal gain before the TQP7M9104 PA.",
+      "title": "Cascaded gain and Friis noise figure",
+      "variables": "Fi and Gi are linear stage noise factors and gains across the PE43711B-Z + 3× ADL5611 + TQP7M9104 chain.",
+      "why": "Front-end loss directly degrades uplink sensitivity and cell-edge SNR."
+    },
+    {
+      "equation": "P_PA,peak ≈ P_out,avg + L_output + PAPR",
+      "explanation": "High-PAPR OFDM/LTE signals drive the PA well above average output power on waveform peaks; +20 dBm avg + 3 dB output loss + 10 dB PAPR implies +33 dBm (~2 W) peak at the PA.",
+      "title": "Linearity and PAPR peak-power headroom",
+      "variables": "P_out,avg is average output power; L_output is post-PA loss; PAPR is peak-to-average power ratio.",
+      "why": "Peak compression causes spectral regrowth, degraded EVM, and ACLR mask violations."
+    },
+    {
+      "equation": "L_iso > G_BDA + M_stability",
+      "explanation": "Donor and service antennas form a closed air-gap feedback loop. If active gain exceeds isolation at any 360° phase frequency, the repeater self-oscillates.",
+      "title": "Feedback stability and antenna isolation",
+      "variables": "L_iso is antenna-to-antenna isolation (dB); G_BDA is active gain (dB); M_stability is safety margin (10–15 dB).",
+      "why": "Prevents spurious oscillation and network interference."
+    },
+    {
+      "equation": "W = 0.35 mm, gap = 0.23 mm, H = 0.20 mm (L1–L2)",
+      "explanation": "Starting GCPW/microstrip geometry on L1 over continuous L2 GND provides a controlled 50 Ω environment that the fabricator tunes to the actual production stackup.",
+      "title": "GCPW transmission-line & grounding physics",
+      "variables": "W is trace width, gap is coplanar clearance, and H is L1–L2 dielectric thickness.",
+      "why": "Minimizes impedance mismatch, parasitic ground inductance, and inter-stage coupling."
+    }
+  ],
+  "workDone": [
+    "Completed the 6-layer, 142 × 192 mm KiCad 9.0.7 PCB layout containing six independent wideband RF paths (PE43711B-Z, 3× ADL5611, TQP7M9104, BAT15-03W), 74HC4052 telemetry mux, and four TSR 2-2450 5 V / 2 A supply modules.",
+    "Verified 0 DRC violations, 0 unconnected pads, 0 footprint errors, and 0 ERC errors/warnings via kicad-cli with --severity-all and --schematic-parity.",
+    "Published the complete public GitHub repository (csondurr/MiniBDA_RF_R2) with KiCad sources, BOM, Placement.csv, Assembly.pdf, CAM review archive, four CST Studio Suite antenna models, and full theory-of-operation README."
+  ],
+  "workflow": [
+    { "title": "Define 6-path wideband platform", "text": "Assign three DL/UL pairs (J104→J115) sharing a common wideband evaluation chain." },
+    { "title": "Implement 6-layer RF PCB", "text": "Route controlled-impedance L1 RF paths over continuous L2/L5 GND planes with L3 control and L4 split power." },
+    { "title": "Verify DRC / ERC & CAM package", "text": "Run kicad-cli sign-off (0/0) and export 12 review Gerbers, Excellon drills, BOM, and centroid files." },
+    { "title": "Publish review archive & CST models", "text": "Share full hardware package and four CST antenna simulations on GitHub with open engineering blockers documented." }
+  ]
 }
 };

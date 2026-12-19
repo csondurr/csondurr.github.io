@@ -27,5 +27,14 @@ window.PROJECT_MATH={"engram":{"c":"\\mathbf e=\\mathbf H\\mathbf a,\\qquad a_n\
     "V_{d,{\\rm peak}}<V_{DSS,{\\rm max}},\\qquad I_{d,{\\rm peak}}<I_{D,{\\rm max}}",
     "T_j=T_a+P_{\\rm diss}(\\theta_{JC}+\\theta_{CS}+\\theta_{SA})"
   ]
+},
+"minibda-rf-r2":{
+  "c":"F_{\\rm total}=F_1+\\frac{F_2-1}{G_1}+\\cdots+\\frac{F_N-1}{\\prod_{k=1}^{N-1}G_k},\\qquad L_{\\rm iso}>G_{\\rm BDA}+M_{\\rm stab}",
+  "e":[
+    "F_{\\rm total}=F_1+\\frac{F_2-1}{G_1}+\\frac{F_3-1}{G_1G_2}+\\cdots+\\frac{F_N-1}{\\prod_{k=1}^{N-1}G_k}",
+    "P_{\\rm PA,peak}\\approx P_{\\rm out,avg}+L_{\\rm output}+{\\rm PAPR}",
+    "L_{\\rm iso}>G_{\\rm BDA}+M_{\\rm stability}",
+    "P_{\\rm bias,typ}\\approx 3\\times 1.43\\,{\\rm A}\\times 5\\,{\\rm V}\\approx 21.5\\,{\\rm W}"
+  ]
 }
 };

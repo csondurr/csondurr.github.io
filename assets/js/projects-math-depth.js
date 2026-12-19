@@ -95,5 +95,21 @@ window.PROJECT_MATH_DEPTH={
     "meaning": "Links RF drain efficiency directly to heatsink sizing and enforces insulator-free source-tab mounting to maintain safe continuous-wave junction temperatures.",
     "verification": "Validated analytically with 30% derating margin and closed experimentally via thermal imaging during Step 6 of the hardware ATP."
   }
+],
+"minibda-rf-r2":[
+  {
+    "title": "Friis cascaded noise figure",
+    "latex": "F_{\\rm total}=F_1+\\frac{F_2-1}{G_1}+\\frac{F_3-1}{G_1G_2}+\\cdots+\\frac{F_N-1}{\\prod_{k=1}^{N-1}G_k}",
+    "variables": "F_i and G_i are the linear noise factor and power gain of stage i in the cascaded DL/UL RF chain.",
+    "meaning": "Demonstrates why first-stage gain and pre-LNA insertion loss (duplexers, switches, attenuators) dominate uplink receiver sensitivity.",
+    "verification": "Used to prioritize low-loss front-end filtering and keep input attenuation controlled via PE43711B-Z only as needed for compression/ALC protection."
+  },
+  {
+    "title": "Peak-power headroom & antenna isolation stability",
+    "latex": "P_{\\rm PA,peak}\\approx P_{\\rm out,avg}+L_{\\rm output}+{\\rm PAPR},\\qquad L_{\\rm iso}>G_{\\rm BDA}+M_{\\rm stability}",
+    "variables": "P_out,avg is average LTE output power, L_output is post-PA loss, PAPR is waveform peak-to-average ratio, L_iso is donor-to-service isolation, and M_stability is required margin.",
+    "meaning": "At +20 dBm average with 3 dB output loss and 10 dB PAPR, the PA must handle +33 dBm peak without clipping while antenna isolation exceeds active gain plus 10–15 dB margin.",
+    "verification": "Recorded as open hardware validation gates requiring VNA isolation sweeps, two-tone OIP3, and modulated LTE EVM/ACLR bench testing."
+  }
 ]
 };
