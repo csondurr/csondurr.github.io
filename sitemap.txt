@@ -31,3 +31,4 @@ https://csondurr.github.io/thesis-researches/passbridge/
 https://csondurr.github.io/projects/half-wave-dipole-antenna/
 https://csondurr.github.io/projects/vhf-uhf-15w-pa/
 https://csondurr.github.io/projects/cm-pass-6g-fr3-antenna/
+https://csondurr.github.io/projects/minibda-rf-r2/

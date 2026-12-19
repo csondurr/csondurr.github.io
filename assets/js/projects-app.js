@@ -76,6 +76,13 @@
       source: "https://github.com/csondurr/CM-PASS-6G-FR3-Antenna",
       position: "center"
     },
+    "minibda-rf-r2": {
+      src: "/assets/images/projects/minibda-rf-r2/cover.png",
+      alt: "MiniBDA RF R2 6-layer wideband bi-directional amplifier KiCad PCB layout preview",
+      credit: "Cem Sondur · MiniBDA RF R2 project archive",
+      source: "https://github.com/csondurr/MiniBDA_RF_R2",
+      position: "center"
+    },
     "cem-computable-electromagnetic-medium": {
       src: "https://commons.wikimedia.org/wiki/Special:FilePath/Split-ring_resonator_array_10K_sq_nm.jpg?width=1400",
       alt: "Physical split-ring resonator metamaterial array constructed on fiberglass circuit boards",

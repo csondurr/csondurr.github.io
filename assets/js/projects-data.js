@@ -1110,5 +1110,50 @@ window.PROJECTS = [
     ],
     "tools": ["CST Studio Suite 2025", "Python", "SymPy", "6G FR3", "Chiral Metasurfaces", "Pinching Antennas", "Dielectric Waveguides", "Circular Polarization"],
     "related": ["vivaldi-antenna-balun", "lpda-antenna", "engram"]
+  },
+  {
+    "order": 22,
+    "id": "PRJ-22",
+    "slug": "minibda-rf-r2",
+    "title": "MiniBDA RF R2",
+    "subtitle": "6-Layer Wideband Bi-Directional Amplifier (BDA) Evaluation Board",
+    "category": "RF Hardware",
+    "group": "rf",
+    "period": "December 2026",
+    "status": "Design review & quotation",
+    "visual": "rf",
+    "github": "https://github.com/csondurr/MiniBDA_RF_R2",
+    "summary": "A 6-layer, 142 × 192 mm KiCad 9.0.7 wideband RF evaluation platform with six independent DL/UL amplifier chains (PE43711B-Z, 3× ADL5611, TQP7M9104), Schottky power detection, and companion CST Studio Suite antenna models targeting planned LTE B28/B20, B8, and B3 paths.",
+    "metrics": [
+      { "value": "6 Layers", "label": "142 × 192 mm KiCad 9.0.7 PCB" },
+      { "value": "6 Paths", "label": "3× DL/UL wideband RF chains" },
+      { "value": "0 / 0", "label": "DRC violations / ERC errors" },
+      { "value": "4 CST", "label": "Donor & indoor antenna models" }
+    ],
+    "mission": "MiniBDA RF R2 serves as a laboratory evaluation and design-review platform for multi-band cellular bi-directional amplification (BDA), integrating digital step attenuation, cascaded wideband gain, power amplification, and multiplexed RF power detection on a single controlled-impedance PCB.",
+    "challenge": "Multi-band full-duplex RF repeaters demand high isolation between downlink and uplink paths, tight antenna-to-antenna isolation to prevent Barkhausen self-oscillation, low first-stage noise figure per the Friis formula, and substantial peak power headroom for high-PAPR OFDM/LTE waveforms (+20 dBm average with 3 dB output loss and 10 dB PAPR implies +33 dBm peak at the PA).",
+    "formula": "L_iso > G_BDA + M_stability,  P_peak = P_avg + L_out + PAPR",
+    "architecture": [
+      { "title": "Six independent wideband RF chains", "text": "Each path (J104→J115) cascades one PE43711B-Z digital step attenuator, three ADL5611 wideband gain blocks (~22.2 dB nominal per stage), one TQP7M9104 RF power amplifier, and a resistive tap feeding a BAT15-03W Schottky detector." },
+      { "title": "6-layer controlled-impedance stackup", "text": "L1 carries components and 50 Ω RF traces (0.35 mm width, 0.23 mm coplanar gap, 0.20 mm L1–L2 dielectric target); L2 and L5 are solid GND planes; L3 routes control and detector signals; L4 is a split power plane; L6 handles return and control routing." },
+      { "title": "Multiplexed telemetry & power enable", "text": "A 74HC4052 dual 4:1 analog multiplexer (U50) routes the three DL and three UL detectors to MCU inputs PA0 and PA1 via PA3:PA2, while PB3 (RF_EN) governs RF supply rails through pass switching Q1–Q2 fed by four TSR 2-2450 5 V / 2 A modules." },
+      { "title": "Companion CST antenna simulation suite", "text": "Includes four CST Studio Suite models: DualBand_Donor_700_1800_v6.cst, Indoor_B3_Dedicated_1800MHz.cst, Indoor_LB_700_800MHz.cst, and Indoor_LB_B28_v2.cst." }
+    ],
+    "methods": [
+      { "title": "KiCad 9.0.7 DRC / ERC sign-off", "text": "Verified with kicad-cli using --severity-all --schematic-parity --all-track-errors, achieving 0 DRC violations, 0 unconnected pads, 0 footprint errors, and 0 ERC errors/warnings." },
+      { "title": "CAM & assembly package preparation", "text": "Generated review Gerber set (12 copper/mask/silk/paste/edge layers), two Excellon drill files, Gerber job file, Assembly.pdf, BOM.csv, and Placement.csv with three fiducials." },
+      { "title": "Theory & link-budget framing", "text": "Documented Friis cascaded noise figure, OFDM/LTE PAPR peak-power headroom, Barkhausen antenna-isolation stability criterion, and GCPW/via-in-pad grounding physics in the repository README." }
+    ],
+    "results": [
+      "Completed 6-layer 142 × 192 mm PCB layout in KiCad 9.0.7 with 0 DRC violations, 0 unconnected pads, 0 footprint errors, and 0 ERC errors/warnings.",
+      "Delivered complete public GitHub archive including schematic, PCB, local symbol library, BOM, pick-and-place coordinates, CAM review archive, and four CST antenna simulation files.",
+      "Estimated full-board typical bias at ~4.30 A / 21.5 W on 5 V rails across all three DL/UL pairs (12 V / 4 A supply assumption)."
+    ],
+    "limitations": [
+      "Design review and quotation stage only — not production-released and must not be connected directly to outdoor/indoor antennas.",
+      "External band-selective duplexers/diplexers, RF shielding cans, per-band TQP7M9104 matching validation, BAT15-03W calibration, ALC firmware, and fabricator DFM/via-in-pad fill sign-off remain open engineering blockers."
+    ],
+    "tools": ["KiCad 9.0.7", "CST Studio Suite", "RF Power Amplifiers", "6-Layer RF PCB", "GCPW", "PE43711B-Z", "ADL5611", "TQP7M9104"],
+    "related": ["vhf-uhf-15w-pa", "100wpa", "rfshield-lpf"]
   }
 ];
