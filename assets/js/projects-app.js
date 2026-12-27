@@ -83,6 +83,13 @@
       source: "https://github.com/csondurr/MiniBDA_RF_R2",
       position: "center"
     },
+    "5g-wideslot-mimo-antenna-fr4": {
+      src: "/assets/images/projects/5g-wideslot-mimo-antenna-fr4/cover.jpg",
+      alt: "Top and bottom layers of the 5G sub-6 GHz single-radiator MIMO wide-slot antenna on FR-4 showing orthogonal circular-disc feeds and the 45-degree diagonal grounded copper septum",
+      credit: "Cem Sondur · 5G Wide-Slot MIMO Antenna project archive",
+      source: "https://github.com/csondurr/5G-WideSlot-MIMO-Antenna-FR4",
+      position: "center"
+    },
     "cem-computable-electromagnetic-medium": {
       src: "https://commons.wikimedia.org/wiki/Special:FilePath/Split-ring_resonator_array_10K_sq_nm.jpg?width=1400",
       alt: "Physical split-ring resonator metamaterial array constructed on fiberglass circuit boards",

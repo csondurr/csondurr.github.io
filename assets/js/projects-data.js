@@ -1155,5 +1155,54 @@ window.PROJECTS = [
     ],
     "tools": ["KiCad 9.0.7", "CST Studio Suite", "RF Power Amplifiers", "6-Layer RF PCB", "GCPW", "PE43711B-Z", "ADL5611", "TQP7M9104"],
     "related": ["vhf-uhf-15w-pa", "100wpa", "rfshield-lpf"]
+  },
+  {
+    "order": 23,
+    "id": "PRJ-23",
+    "slug": "5g-wideslot-mimo-antenna-fr4",
+    "title": "5G Wide-Slot MIMO Antenna on FR-4",
+    "subtitle": "High-Efficiency Single-Radiator Diagonal-Septum MIMO Antenna (3.54–4.89 GHz)",
+    "category": "5G MIMO Antennas",
+    "group": "antenna",
+    "period": "December 2026",
+    "status": "Full-wave verified & Gerber ready",
+    "visual": "antenna",
+    "github": "https://github.com/csondurr/5G-WideSlot-MIMO-Antenna-FR4",
+    "summary": "A compact (64.0 × 64.0 mm²), two-layer, zero-via single-radiator two-port MIMO wide-slot antenna engineered exclusively on standard lossy FR-4 (εr = 4.3, tan δ = 0.025, h = 1.60 mm) and realistic annealed copper (zero PEC). A solid 3.0 mm 45° diagonal grounded copper septum independently delivers up to +13.68 dB of isolation enhancement, achieving 81.79%–89.32% radiation efficiency, up to 86.15% total efficiency, and exact 3-D far-field ECC down to 0.00004.",
+    "metrics": [
+      { "value": "3.54–4.89 GHz", "label": "−10 dB band (32.0% FBW)" },
+      { "value": "86.15%", "label": "Peak total efficiency on FR-4" },
+      { "value": "+13.68 dB", "label": "Controlled septum isolation gain" },
+      { "value": "0.00004", "label": "Minimum exact 3-D far-field ECC" }
+    ],
+    "mission": "This project overcomes two fundamental electromagnetic bottlenecks of low-cost 5G sub-6 GHz MIMO hardware on standard FR-4: severe dielectric heat dissipation in narrowband resonant patches (typically capping FR-4 patch efficiency at 45%–65%) and strong inter-port mutual coupling across a compact shared radiator—without using low-loss laminates, radiator vias, or external decoupling networks.",
+    "challenge": "Standard FR-4 has a dielectric quality factor Qd = 1/tan δ = 40, causing high-Qr cavity resonators to lose substantial power as substrate heat. Simultaneously, exciting two orthogonal ports on a single shared circular wide-slot introduces strong cross-aperture coupling (|S21| degrading to −8.95 dB at 4.85 GHz). Achieving >81% radiation efficiency, >20 dB isolation, and ultra-low 3-D far-field correlation on a simple two-layer FR-4 PCB requires strict physical modeling with zero PEC shortcuts and controlled single-variable verification.",
+    "formula": "η_rad = 1 / (1 + Q_r/Q_d + Q_r/Q_c),   |S21| < −20 dB (3.86–4.89 GHz),   ECC = 0.00004–0.00800",
+    "architecture": [
+      { "title": "Low-Qr circular wide-slot radiator (bottom layer)", "text": "A centrally etched circular aperture (R_slot = 20.0 mm) in the 64.0 × 64.0 mm² bottom annealed-copper ground plane (t_cu = 0.035 mm, σ = 5.8 × 10^7 S/m) radiates bidirectionally into free space with minimal reactive field confinement inside FR-4 (Q_r ≪ Q_d = 40), elevating radiation efficiency to 81.79%–89.32%." },
+      { "title": "45° diagonal grounded copper septum (y = +x)", "text": "A solid 3.0 mm-wide grounded copper septum bisects the circular slot along the exact mirror-symmetry plane between Port 1 and Port 2, acting as a localized low-impedance boundary that suppresses tangential aperture electric fields and diverts cross-coupled ground currents without vias or external decoupling circuits." },
+      { "title": "Orthogonal 50-Ω microstrip feeds & circular-disc stubs (top layer)", "text": "Two orthogonal 50-Ω microstrip lines (W_50 = 3.08 mm) enter from the −x and −y board edges and terminate in circular-disc tuning stubs (R_stub = 5.0 mm, centered at (−14.5, 0) mm and (0, −14.5) mm) to achieve wideband impedance matching across 3.54–4.89 GHz (32.0% FBW)." },
+      { "title": "0-DRC KiCad 9.0 production hardware", "text": "Complete two-layer FR-4 (1.60 mm, 1 oz Cu, ENIG) KiCad 9.0 layout with edge-launch 1.6 mm SMA footprints, solder-mask openings, edge ground stitching vias, four corner M3 mounting holes, 1:1 scale PDFs, and factory-ready RS-274X + Excellon Gerber ZIP." }
+    ],
+    "methods": [
+      { "title": "Strict single-variable controlled ablation (v2 vs. v2_ctrl)", "text": "Simulated the winning v2 design alongside an identical no-septum control model (exact same R_slot = 20.0 mm and d_stub = 14.5 mm, only the 3.0 mm septum removed) in CST Studio Suite 2025 with real lossy FR-4 and annealed copper, proving up to +13.68 dB of independent isolation gain from the septum alone." },
+      { "title": "Eight discrete far-field evaluations (3.50–4.85 GHz)", "text": "Evaluated radiation efficiency, total efficiency, realized gain, and 2-D/3-D radiation patterns at 3.50, 3.70, 3.90, 4.10, 4.30, 4.50, 4.70, and 4.85 GHz—confirming smooth broadband performance across the entire operating window." },
+      { "title": "Exact 2,701-point 3-D complex far-field ECC & DG", "text": "Because S-parameter ECC approximations are mathematically invalid on lossy FR-4, Envelope Correlation Coefficient (ECC) and Diversity Gain (DG) were computed directly via spherical integration of the 3-D complex vector far-field patterns." },
+      { "title": "KiCad 9.0 automated DRC & IEEE / TÜBİTAK TJEECS manuscripts", "text": "Verified the production PCB with kicad-cli --severity-all (0 DRC violations, 0 warnings, 0 unconnected items) and documented the full study in both two-column IEEE (Word OMML + PDF) and TÜBİTAK TJEECS (LaTeX + BibTeX + PDF) manuscripts." }
+    ],
+    "results": [
+      "Achieved a −10 dB impedance bandwidth of 3.54–4.89 GHz (1.35 GHz, 32.0% FBW), partially covering 5G NR n77 (3.30–4.20 GHz), n78 (3.30–3.80 GHz), and n79 (4.40–5.00 GHz), with min |S11| = −22.33 dB @ 4.27 GHz and min |S22| = −25.64 dB @ 4.26 GHz (Δ|Γ| = 0.024 from Cartesian PBA mesh discretization across the 45° septum).",
+      "Single-variable controlled ablation proved that the 3.0 mm diagonal septum independently improves isolation by +4.12 dB (3.70 GHz), +8.50 dB (3.90 GHz), +10.59 dB (4.10 GHz), +11.43 dB (4.50 GHz), and +13.68 dB (4.85 GHz), maintaining |S21| < −20 dB across 3.86–4.89 GHz.",
+      "Delivered 81.79%–89.32% radiation efficiency, 74.29%–86.15% total efficiency (peaking at 86.15% at 4.10 GHz), and 2.74–4.06 dBi realized gain on standard lossy FR-4 (tan δ = 0.025).",
+      "Exact 2,701-point 3-D far-field integration across all seven in-band sampled frequencies (3.70–4.85 GHz) yielded ECC = 0.00004–0.00800 and DG = 9.9599–9.9998 dB.",
+      "Delivered 0-DRC-error KiCad 9.0 Gerber production package, CST Studio Suite 2025 models, raw datasets, and IEEE / TÜBİTAK TJEECS manuscripts openly on GitHub."
+    ],
+    "limitations": [
+      "All reported RF metrics are full-wave CST Studio Suite 2025 simulations using realistic lossy FR-4 and annealed copper models; physical PCB fabrication and VNA / anechoic-chamber measurements are the next experimental milestone.",
+      "The −10 dB impedance band (3.54–4.89 GHz) partially covers 5G NR n77, n78, and n79; extending lower-edge matching down to 3.30 GHz would require a slightly larger aperture radius.",
+      "At the lower band edge (3.54–3.85 GHz), |S21| transitions from −14 dB to −20 dB before remaining strictly below −20 dB across 3.86–4.89 GHz."
+    ],
+    "tools": ["CST Studio Suite 2025", "KiCad 9.0", "Python", "5G Sub-6 GHz", "MIMO Antennas", "Wide-Slot Radiator", "Lossy FR-4", "LaTeX / IEEE"],
+    "related": ["cm-pass-6g-fr3-antenna", "vivaldi-antenna-balun", "lpda-antenna"]
   }
 ];
