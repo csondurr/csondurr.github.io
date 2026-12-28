@@ -90,6 +90,13 @@
       source: "https://github.com/csondurr/5G-WideSlot-MIMO-Antenna-FR4",
       position: "center"
     },
+    "uwb-drgh-218": {
+      src: "/assets/images/projects/uwb-drgh-218/cover.jpg",
+      alt: "CNC-machined Aluminum 6061-T6 2–18 GHz Double-Ridged Guide Horn (UWB-DRGH-218) with curved exponential interior ridges and 4-hole brass 50-ohm SMA coaxial launcher in an anechoic chamber",
+      credit: "Cem Sondur · UWB-DRGH-218 project archive",
+      source: "https://github.com/csondurr/UWB-DRGH-218",
+      position: "center"
+    },
     "cem-computable-electromagnetic-medium": {
       src: "https://commons.wikimedia.org/wiki/Special:FilePath/Split-ring_resonator_array_10K_sq_nm.jpg?width=1400",
       alt: "Physical split-ring resonator metamaterial array constructed on fiberglass circuit boards",

@@ -1204,5 +1204,53 @@ window.PROJECTS = [
     ],
     "tools": ["CST Studio Suite 2025", "KiCad 9.0", "Python", "5G Sub-6 GHz", "MIMO Antennas", "Wide-Slot Radiator", "Lossy FR-4", "LaTeX / IEEE"],
     "related": ["cm-pass-6g-fr3-antenna", "vivaldi-antenna-balun", "lpda-antenna"]
+  },
+  {
+    "order": 24,
+    "id": "PRJ-24",
+    "slug": "uwb-drgh-218",
+    "title": "UWB-DRGH-218 (2–18 GHz Horn)",
+    "subtitle": "9:1 Ultra-Wideband Double-Ridged Guide Horn Antenna — CST 3D EM & CNC CAD",
+    "category": "UWB & Microwave Antennas",
+    "group": "antenna",
+    "period": "December 2026",
+    "status": "Full-wave verified & CNC CAD ready",
+    "visual": "antenna",
+    "github": "https://github.com/csondurr/UWB-DRGH-218",
+    "summary": "A production-grade 2–18 GHz (9:1 bandwidth) Double-Ridged Guide Horn (DRGH) antenna engineered from first principles with a Burns–Leuchtmann–Vahldieck cylindrical back-cavity launcher, exact 50.0 Ω SMA coaxial feed, and 100% real manufacturable lossy metals (Aluminum 6061-T6, Brass, Annealed Copper, PTFE — zero PEC). Full-wave verified in CST Studio Suite 2025 with 96.0% of the band ≤ −10 dB (2.65–18.00 GHz continuous), 4.78–17.97 dBi realized gain, 90.2%–100% radiation efficiency (6–18 GHz), and complete 3D STEP + 2D AutoCAD DWG + Wire-EDM CSV manufacturing deliverables.",
+    "metrics": [
+      { "value": "2.65–18.0 GHz", "label": "Continuous ≤ −10 dB (96.0% of 2–18 GHz)" },
+      { "value": "4.78–17.97 dBi", "label": "CST 3D Realized Gain (2–18 GHz)" },
+      { "value": "90.2%–100%", "label": "Radiation efficiency (6–18 GHz, lossy Al 6061)" },
+      { "value": "−19.87 dB", "label": "18.0 GHz return loss (VSWR 1.23)" }
+    ],
+    "mission": "This project delivers an open, production-ready 2–18 GHz (9:1) Double-Ridged Guide Horn reference antenna for Electronic Warfare (EW), EMC/EMI compliance testing, and wideband microwave measurements—bridging rigorous first-principles transverse-resonance theory, realistic lossy-metal full-wave 3D EM optimization, and CNC-ready mechanical CAD.",
+    "challenge": "Designing a closed pyramidal DRGH across a 9:1 frequency span (2–18 GHz) without idealized PEC or lossy cavity absorbers requires simultaneously suppressing rectangular back-cavity λg/2 short-circuit notches, preventing lateral slot excitation at the coaxial-to-ridge transition, and maintaining high radiation efficiency as skin depth shrinks to 0.63 µm in Aluminum 6061-T6 at 18 GHz.",
+    "formula": "cot(k_c(a−s)/2) − (b/d)tan(k_c s/2) − B_c/Y_01 = 0,   y(z) = d/2 + a_1(e^{Rz} − 1) + a_2 z,   η_tot = η_rad(1 − |S11|^2)",
+    "architecture": [
+      { "title": "Cylindrical X-axis back-cavity (Burns–Leuchtmann–Vahldieck)", "text": "Replaces the conventional rectangular shorting box with an R_cav = 6.00 mm cylindrical cavity centered at z_cav = −3.00 mm with flush ridge termination (zero overhanging stub) and an ultra-short throat-to-flare distance (L_feed = 2.00 mm), eliminating mid-band short-circuit notches." },
+      { "title": "Exact 50.0 Ω SMA launcher & side-slot suppression", "text": "Engineered a 50.01 Ω PTFE coaxial feed (d_in = 1.27 mm annealed copper, D_out = 4.25 mm virgin PTFE, f_c,TE11 = 23.85 GHz > 18 GHz) fully enclosed inside the s_ridge = 4.41 mm bottom ridge—eliminating lateral bore slots and jumping the ≤ −10 dB coverage from 46.2% to 96.0%." },
+      { "title": "Exponential + linear impedance taper & compact pyramidal flare", "text": "Opposing Aluminum 6061-T6 ridges flare smoothly from d_gap = 0.75 mm to the 110.0 × 82.0 mm aperture over L_flare = 120.0 mm (R_exp = 0.040 mm⁻¹, a_2 = 0.025), matching 50 Ω to 377 Ω free space with controlled 18 GHz phase error (s_E = 0.42 λ, s_H = 0.76 λ)." },
+      { "title": "Complete CNC manufacturing CAD package", "text": "Includes a 3D STEP solid (DRGH_2_18GHz_3D_CNC.stp) for 5-axis CNC CAM, a 4-view ISO A3 AutoCAD manufacturing drawing (DRGH_2_18GHz_Manufacturing.dwg) detailing the 4-hole 4× M2.5 SMA flange and Ra ≤ 0.8 µm finish, and a 101-point Wire-EDM ridge contour CSV." }
+    ],
+    "methods": [
+      { "title": "First-principles transverse resonance & Cohn susceptance modeling", "text": "Computed TE10, TE20, and TE30 cutoffs, power-voltage characteristic impedance Z_∞, and coaxial TE11 cutoff analytically in Python before 3D EM modeling." },
+      { "title": "100% real lossy-metal CST Studio Suite 2025 Time-Domain solver", "text": "Modeled Aluminum 6061-T6 (σ = 3.56 × 10^7 S/m), Brass (σ = 1.59 × 10^7 S/m), Annealed Copper (σ = 5.80 × 10^7 S/m), and virgin PTFE (ε_r = 2.1, tan δ = 0.0002) with YZ magnetic symmetry and zero PEC." },
+      { "title": "5-variable Nelder–Mead full-wave optimization", "text": "Jointly optimized R_cav, z_cav, d_gap, s_ridge, and z_pin directly driving CST Studio to minimize L2 + max excursions above −10 dB across 2–18 GHz." },
+      { "title": "Strict power-balance & 3D farfield verification", "text": "Verified η_tot = η_rad(1 − |S11|^2) to 0.01% across all five exact farfield monitor frequencies (2, 6, 10, 14, 18 GHz) alongside Directivity, IEEE Gain, Realized Gain, Z11 Smith Chart, and Group Delay." }
+    ],
+    "results": [
+      "Achieved 96.0% of the 2–18 GHz band ≤ −10 dB (continuous 2.65–18.00 GHz), 75.0% ≤ −12 dB, median S11 = −13.90 dB, min S11 = −27.15 dB @ 4.50 GHz, and −19.87 dB (VSWR 1.23) @ 18.00 GHz.",
+      "CST 3D farfield realized gain rises monotonically across the band: 4.78 dBi (2 GHz), 12.60 dBi (6 GHz), 14.01 dBi (10 GHz), 16.11 dBi (14 GHz), and 17.97 dBi (18 GHz), with Directivity reaching 18.47 dBi.",
+      "Maintained 90.16%–100% radiation efficiency and 89.23%–95.41% total efficiency across 6–18 GHz using 100% real lossy metals and zero cavity absorbers.",
+      "Delivered flat input impedance (mean Z11 = 49.0 − j0.4 Ω, tightly coiled inside the VSWR = 2.0 Smith Chart circle) and 0.225 ns median group delay.",
+      "Published complete CST Studio Suite 2025 project, 3D STEP CNC solid, 4-view ISO AutoCAD DWG, and 101-point Wire-EDM CSV openly on GitHub."
+    ],
+    "limitations": [
+      "All reported RF metrics are full-wave CST Studio Suite 2025 simulations with realistic finite-conductivity metals; CNC fabrication and VNA / anechoic-chamber measurements are the next experimental step.",
+      "Between 2.00 and 2.64 GHz, S11 transitions smoothly from −4.44 dB to −10.0 dB before remaining continuously below −10 dB all the way to 18.00 GHz."
+    ],
+    "tools": ["CST Studio Suite 2025", "AutoCAD", "3D STEP / CNC", "Python", "UWB Antennas", "Double-Ridged Horn", "2–18 GHz", "50 Ω SMA"],
+    "related": ["5g-wideslot-mimo-antenna-fr4", "vivaldi-antenna-balun", "lpda-antenna"]
   }
 ];
