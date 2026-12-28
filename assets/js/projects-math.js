@@ -36,5 +36,15 @@ window.PROJECT_MATH={"engram":{"c":"\\mathbf e=\\mathbf H\\mathbf a,\\qquad a_n\
     "L_{\\rm iso}>G_{\\rm BDA}+M_{\\rm stability}",
     "P_{\\rm bias,typ}\\approx 3\\times 1.43\\,{\\rm A}\\times 5\\,{\\rm V}\\approx 21.5\\,{\\rm W}"
   ]
+},
+"uwb-drgh-218":{
+  "c":"\\cot\\!\\left(k_c\\frac{a-s}{2}\\right)-\\frac{b}{d}\\tan\\!\\left(k_c\\frac{s}{2}\\right)-\\frac{B_c}{Y_{01}}=0,\\qquad \\eta_{\\rm tot}=\\eta_{\\rm rad}\\left(1-|S_{11}|^2\\right)",
+  "e":[
+    "\\cot\\!\\left(k_c\\frac{a-s}{2}\\right)-\\frac{b}{d}\\tan\\!\\left(k_c\\frac{s}{2}\\right)-\\frac{B_c}{Y_{01}}=0",
+    "Z_0(f)=\\frac{Z_\\infty}{\\sqrt{1-(f_{c,10}/f)^2}},\\qquad Z_{\\rm coax}=\\frac{60}{\\sqrt{\\varepsilon_r}}\\ln\\!\\left(\\frac{D_{\\rm out}}{d_{\\rm in}}\\right)=50.01\\,\\Omega",
+    "y(z)=\\frac{d_{\\rm gap}}{2}+a_1\\left(e^{R_{\\rm exp}z}-1\\right)+a_2 z,\\qquad 0\\le z\\le 120\\,{\\rm mm}",
+    "G_{\\rm realized}=D\\,\\eta_{\\rm rad}\\left(1-|S_{11}|^2\\right),\\qquad s_E=\\frac{B_{\\rm ap}^2}{8\\lambda L_{\\rm flare}}",
+    "R_{s,{\\rm eff}}=\\sqrt{\\frac{\\pi f\\mu_0}{\\sigma}}\\left[1+\\frac{2}{\\pi}\\arctan\\!\\left(1.4\\left(\\frac{R_a}{\\delta}\\right)^2\\right)\\right]"
+  ]
 }
 };

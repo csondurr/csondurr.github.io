@@ -1830,5 +1830,74 @@ window.PROJECT_TECHNICAL = {
     { "title": "Verify DRC / ERC & CAM package", "text": "Run kicad-cli sign-off (0/0) and export 12 review Gerbers, Excellon drills, BOM, and centroid files." },
     { "title": "Publish review archive & CST models", "text": "Share full hardware package and four CST antenna simulations on GitHub with open engineering blockers documented." }
   ]
+},
+"uwb-drgh-218": {
+  "decisions": [
+    {
+      "decision": "Replace rectangular back-short with X-axis cylindrical back-cavity (R_cav = 6.00 mm)",
+      "rationale": "A conventional rectangular back-cavity produces sharp λg/2 short-circuit notches across a 9:1 band; the curved cylindrical wall distributes reflection phase and eliminates mid-band nulls.",
+      "tradeoff": "Requires precision CNC milling or split-block machining of the cylindrical rear cavity."
+    },
+    {
+      "decision": "Enclose Ø4.25 mm PTFE coaxial bore completely inside s_ridge = 4.41 mm bottom ridge",
+      "rationale": "When s_ridge < D_out, the coaxial bore breaks through the lateral walls of the ridge, creating twin side slots that excite an 8 GHz cavity resonance. Increasing s_ridge to 4.41 mm sealed the slots and jumped ≤ −10 dB coverage from 46.2% to 96.0%.",
+      "tradeoff": "Requires tight ±0.03 mm CNC tolerance on the 0.08 mm lateral ridge walls around the bore."
+    },
+    {
+      "decision": "100% real lossy metals (Aluminum 6061-T6, Brass, Annealed Copper, PTFE) — zero PEC, zero absorber",
+      "rationale": "Idealized PEC hides ohmic/skin-effect losses at 18 GHz (δ = 0.63 µm in Al 6061), while cavity absorbers degrade 18 GHz efficiency to ~46%. Pure lossy-metal optimization preserved 90.2%–100% radiation efficiency.",
+      "tradeoff": "Requires multi-variable full-wave optimization rather than absorber damping to suppress cavity modes."
+    }
+  ],
+  "theory": [
+    {
+      "title": "Transverse Resonance Method (TRM)",
+      "equation": "cot(kc(a−s)/2) − (b/d)tan(kc s/2) − Bc/Y01 = 0",
+      "variables": "a = 30 mm, b = 15 mm, s = 4.41 mm, d = 0.75 mm, kc = 2πfc/c, Bc/Y01 = Cohn step susceptance.",
+      "explanation": "Ridge loading concentrates E-field capacitance at the center of the waveguide, lowering TE10 cutoff below 1.8 GHz while pushing TE30 upward.",
+      "why": "Establishes the fundamental 9:1 single-mode bandwidth limit before 3D EM simulation."
+    },
+    {
+      "title": "Exact 50.0 Ω Coaxial Launcher & TE11 Cutoff",
+      "equation": "Z_coax = (60/√εr) ln(D_out/d_in) = 50.01 Ω,   fc,TE11 = 23.85 GHz",
+      "variables": "εr = 2.1 (PTFE), d_in = 1.27 mm (Cu), D_out = 4.25 mm.",
+      "explanation": "Guarantees exact 50 Ω reference impedance and pure single-mode TEM excitation well above 18 GHz.",
+      "why": "Prevents coaxial port mismatch and higher-order feed distortion at Ku-band."
+    },
+    {
+      "title": "Exponential + Linear Ridge Impedance Taper",
+      "equation": "y(z) = d/2 + a1(e^(R z) − 1) + a2 z",
+      "variables": "d = 0.75 mm, R = 0.040 mm⁻¹, a2 = 0.025, a1 = 0.3125 mm, L_flare = 120 mm.",
+      "explanation": "Smoothly transforms the 50 Ω ridged waveguide throat to the 377 Ω free-space aperture (110 × 82 mm).",
+      "why": "Provides broadband impedance matching with minimal reflection ripples."
+    },
+    {
+      "title": "Power-Balance & Realized Gain",
+      "equation": "G_realized = D · η_rad · (1 − |S11|²)",
+      "variables": "D = directivity, η_rad = radiation efficiency, |S11| = input reflection magnitude.",
+      "explanation": "Links 3D aperture directivity, finite-conductivity metal losses, and port mismatch into delivered farfield gain.",
+      "why": "Verified to 0.01% across all five CST farfield monitor frequencies (2, 6, 10, 14, 18 GHz)."
+    },
+    {
+      "title": "Hammerstad–Bekkadal Surface Roughness",
+      "equation": "Rs,eff = √(π f μ0 / σ) · [1 + (2/π) arctan(1.4 (Ra/δ)²)]",
+      "variables": "σ = 3.56×10⁷ S/m (Al 6061), δ = 0.63 µm @ 18 GHz, Ra ≤ 0.8 µm.",
+      "explanation": "Quantifies additional ohmic loss when CNC surface roughness approaches the 18 GHz skin depth.",
+      "why": "Directly sets the Ra ≤ 0.8 µm internal finish specification on the CNC manufacturing drawing."
+    }
+  ],
+  "workDone": [
+    "Derived the 2–18 GHz double-ridged waveguide cutoffs, Cohn step susceptance, power-voltage characteristic impedance, and exact 50.01 Ω PTFE SMA coaxial launcher (D_out = 4.25 mm, fc,TE11 = 23.85 GHz) from first principles in Python.",
+    "Built a 100% parametric, real lossy-metal (Aluminum 6061-T6, Brass, Annealed Copper, PTFE — zero PEC) 3D Burns–Leuchtmann–Vahldieck cylindrical back-cavity DRGH in CST Studio Suite 2025 with YZ magnetic symmetry.",
+    "Executed 5-variable Nelder–Mead full-wave optimization (R_cav, z_cav, d_gap, s_ridge, z_pin), discovering the side-slot enclosure condition (s_ridge = 4.41 mm > D_out = 4.25 mm) that raised ≤ −10 dB coverage to 96.0% (2.65–18.00 GHz continuous, −19.87 dB @ 18 GHz) with 4.78–17.97 dBi realized gain and 90.2%–100% radiation efficiency.",
+    "Generated and published the complete CNC manufacturing package (3D STEP solid, 4-view ISO A3 AutoCAD DWG with 4-hole 4× M2.5 SMA flange detail, and 101-point Wire-EDM ridge contour CSV) alongside the CST project and verified plots on GitHub."
+  ],
+  "workflow": [
+    { "title": "First-principles RF synthesis", "text": "Compute TRM cutoffs, Z_∞, 50.0 Ω SMA coax dimensions, and exponential+linear flare profile." },
+    { "title": "Lossy-metal 3D CST modeling", "text": "Build parametric cylindrical back-cavity DRGH with Al 6061, Brass, Annealed Cu, and PTFE (zero PEC)." },
+    { "title": "5-variable full-wave optimization", "text": "Optimize feed/cavity geometry for S11 ≤ −10 dB across 2–18 GHz with YZ magnetic symmetry." },
+    { "title": "3D farfield & power-balance audit", "text": "Verify Directivity, Realized Gain (4.78–17.97 dBi), η_tot = η_rad(1−|S11|²), Smith Chart, and Group Delay." },
+    { "title": "CNC CAD production release", "text": "Export 3D STEP, 4-view ISO AutoCAD DWG, and 101-point Wire-EDM CSV to GitHub." }
+  ]
 }
 };

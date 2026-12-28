@@ -189,5 +189,18 @@ window.PROJECT_CASE_GUIDES = Object.freeze({
   "math": "Friis cascaded noise figure, OFDM/LTE PAPR peak-power headroom (+33 dBm peak at +20 dBm avg / 3 dB loss / 10 dB PAPR), and Barkhausen antenna-isolation stability (L_iso > G_BDA + M_stability) govern system viability.",
   "evidence": "KiCad 9.0.7 CLI DRC/ERC sign-off (0/0), review CAM package, technical review report, and four CST Studio Suite antenna models",
   "caution": "Design review and quotation stage only — NOT production-released. External duplexers/diplexers, per-band PA matching, shielding cans, and fabricator DFM remain open before live antenna operation."
+},
+"uwb-drgh-218": {
+  "question": "How can a closed pyramidal Double-Ridged Guide Horn achieve continuous ≤ −10 dB matching and >90% radiation efficiency across 2–18 GHz (9:1) using 100% real lossy metals and zero cavity absorbers?",
+  "plain": "UWB-DRGH-218 pairs a Burns–Leuchtmann–Vahldieck cylindrical back-cavity with an exact 50.0 Ω SMA coaxial launcher fully enclosed inside a 4.41 mm aluminum ridge, transitioning smoothly via an exponential+linear flare to a 110 × 82 mm aperture.",
+  "steps": [
+    "Synthesize double-ridged waveguide cutoffs (TRM) and exact 50.01 Ω PTFE SMA launcher (D_out = 4.25 mm)",
+    "Model the cylindrical back-cavity and flared ridges in CST Studio Suite 2025 using real Al 6061, Brass, Cu, and PTFE (zero PEC)",
+    "Run 5-variable Nelder–Mead full-wave optimization to eliminate cavity notches and achieve 96.0% ≤ −10 dB coverage",
+    "Verify 3D Realized Gain (4.78–17.97 dBi), power-balance efficiencies, Smith Chart, and export CNC STEP/DWG/CSV files"
+  ],
+  "math": "Transverse resonance governs single-mode bandwidth, coaxial enclosure (s_ridge > D_out) eliminates lateral slot cavity modes, and Hammerstad–Bekkadal surface roughness sets the Ra ≤ 0.8 µm CNC finish requirement at 18 GHz.",
+  "evidence": "Full-wave CST Studio Suite 2025 lossy-metal simulations, 5-variable optimization log, 3D STEP solid, 4-view AutoCAD DWG, and 101-point Wire-EDM CSV",
+  "caution": "All reported RF metrics are full-wave CST Studio Suite 2025 simulations with realistic finite-conductivity metals; CNC fabrication and VNA/anechoic-chamber measurements are the next experimental step."
 }
 });
