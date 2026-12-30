@@ -1960,5 +1960,59 @@ window.PROJECT_TECHNICAL = {
     { "title": "0-DRC KiCad 9.0 PCB & Gerber release", "text": "Generate 4-layer JLC04081H-3313 OSP Gerbers, cropped vector PDFs, and 3D-printable ferrite handle." },
     { "title": "Calibration, de-embedding & IEEE paper", "text": "Deliver 2x-Thru VNA de-embedding, GUM uncertainty budget, 5×5 .s5p, and full IEEE DOCX/PDF manuscript." }
   ]
+},
+"lband-antenna": {
+  "decisions": [
+    {
+      "decision": "Air-cavity 6×6 via-less AMC (9.0 mm air + 0.8 mm FR-4) instead of solid 1.6 mm FR-4 AMC",
+      "rationale": "Solid 1.6 mm FR-4 limits ±90° phase bandwidth to 5.4% and absorbs ~75% of power (−6 dB). Suspending thin FR-4 patches 9 mm over ground stores >90% of magnetic energy in air, delivering 32.4% phase bandwidth and 90.6–94.2% radiation efficiency.",
+      "tradeoff": "Requires 4 non-metallic M3×9.0 mm Nylon PA66 standoffs instead of a single monolithic substrate."
+    },
+    {
+      "decision": "Shallow copper-lined FR-4 perimeter cavity (168×168×18.0 mm) with 8 mm via stitching",
+      "rationale": "Suppresses edge diffraction and back-lobe spillover, lifting F/B ratio above 21 dB and pushing realized RHCP gain to 8.92–9.99 dBic.",
+      "tradeoff": "Adds 4 inexpensive 0.8 mm FR-4 wall strips soldered around the bottom ground PCB."
+    },
+    {
+      "decision": "SMD TTM/Anaren X3C14F1-03S 90° hybrid + 2× Johanson 1720BL15B0050 baluns instead of planar FR-4 BLC",
+      "rationale": "Eliminates common-mode imbalance and FR-4 branch-line losses while keeping full-system worst-case AR ≤ 1.30 dB and gain at 7.59–8.66 dBic.",
+      "tradeoff": "Adds ~$5 in off-the-shelf SMD components on the underside of the bottom ground PCB."
+    }
+  ],
+  "theory": [
+    {
+      "title": "Air-Cavity AMC Resonance & Phase Bandwidth",
+      "equation": "L_amc = μ0 h_amc,   FBW_±90° ≈ 2π h_amc / λ0 = 32.4% (1.385–1.912 GHz)",
+      "variables": "h_amc = 9.8 mm (9.0 mm air + 0.8 mm FR-4), λ0 = 185.6 mm @ 1.615 GHz.",
+      "explanation": "Air-gap inductance dominates over thin FR-4 dielectric loss, widening in-phase reflection across all L-band satellite channels.",
+      "why": "Makes the antenna naturally immune to ±5% FR-4 permittivity batch variations."
+    },
+    {
+      "title": "Aperture Directivity Limit & Cavity Enhancement",
+      "equation": "D_max = 4π A / λ0² = 10.13 dBi @ 1.615 GHz",
+      "variables": "A = 168 × 168 mm² = 0.028224 m².",
+      "explanation": "Shallow copper walls suppress back radiation and edge fringing losses, achieving >90% aperture illumination efficiency.",
+      "why": "Confirms that 8.92–9.99 dBic realized gain is physically consistent with the 168×168 mm aperture."
+    },
+    {
+      "title": "IEEE Std 145 RHCP Projection & Axial Ratio",
+      "equation": "E_RHCP = (E_θ + j E_φ)/√2,   AR = 20 log10((|E_R|+|E_L|)/||E_R|−|E_L||)",
+      "variables": "Quadrature 0° / −90° excitation of orthogonal X and Y bowtie dipoles.",
+      "explanation": "Balanced symmetric arms yield 0.14–0.93 dB core AR and 0.92–1.30 dB worst-case full-system AR.",
+      "why": "Minimizes polarization mismatch loss for Inmarsat, GPS L1, Iridium, and NOAA HRPT downlinks."
+    }
+  ],
+  "workDone": [
+    "Designed and verified the 6×6 air-cavity via-less AMC unit cell in CST Studio 2025 (f0 = 1.626 GHz, 32.4% ±90° phase bandwidth, −0.64 dB loss on real lossy FR-4, 0 PEC).",
+    "Simulated the full 3D shallow-cavity crossed-bowtie antenna across 3 FR-4 tolerance corners (εr = 4.20, 4.35, 4.60) and a Gerber-synced 0.035 mm (1 oz) copper model with all 8 Nylon PA66 standoffs, achieving 8.92–9.99 dBic gain, 90.6–94.2% radiation efficiency, and >99.92% closed power balance.",
+    "Performed full-system RF cascade co-simulation with datasheet TTM/Anaren X3C14F1-03S and Johanson 1720BL15B0050 losses/imbalances (7.59–8.66 dBic, 0.92–1.30 dB AR).",
+    "Generated 4 Red Team audited, JLCPCB-ready 2-layer RS-274X Gerber+Drill ZIP packages, a 5-page Gerber-parsed vector PDF, BOM, RHCP assembly polarity guide, and VNA/Spinning-Linear measurement procedure."
+  ],
+  "workflow": [
+    { "title": "AMC unit-cell synthesis", "text": "Tune 25.44 mm square patch over 9.0 mm air gap to center 0° reflection phase at 1.62 GHz." },
+    { "title": "3D cavity & 3-corner FR-4 verification", "text": "Verify 0-PEC 0.035 mm copper model, ±76.5/±38 mm Nylon standoffs, and >99.92% power balance." },
+    { "title": "Full-system SMD feed co-simulation", "text": "Cascade X3C14F1-03S + 2× 1720BL15B0050 losses and worst-case amplitude/phase imbalance." },
+    { "title": "3-round Red Team Gerber release", "text": "Export 4 JLCPCB 2-layer ZIPs, 5-page vector PDF, BOM, and RHCP assembly/test documentation." }
+  ]
 }
 };

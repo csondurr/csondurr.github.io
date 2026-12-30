@@ -56,5 +56,15 @@ window.PROJECT_MATH={"engram":{"c":"\\mathbf e=\\mathbf H\\mathbf a,\\qquad a_n\
     "{\\rm ESR}_H(f)=20\\log_{10}\\!\\left|\\frac{S_{d1}(0^\\circ)}{S_{d1}(90^\\circ)}\\right|,\\qquad \\frac{\\|\\delta\\mathbf{x}\\|}{\\|\\mathbf{x}\\|}\\le\\kappa(\\mathbf{C})\\frac{\\|\\delta\\mathbf{V}\\|}{\\|\\mathbf{V}\\|}\\;(\\kappa=1.0592)",
     "u_c=\\sqrt{\\sum_i u_i^2},\\qquad U(k=2)=\\pm 1.31\\,{\\rm dB}\\;(\\le 6\\,{\\rm GHz}),\\;\\pm 2.37\\,{\\rm dB}\\;(6\\text{--}18\\,{\\rm GHz})"
   ]
+},
+"lband-antenna":{
+  "c":"{\\rm FBW}_{\\pm 90^\\circ}\\approx\\frac{2\\pi h_{\\rm amc}}{\\lambda_0}=32.4\\%,\\qquad G_{\\rm RHCP}=8.92\\text{--}9.99\\,{\\rm dBic}",
+  "e":[
+    "L_{\\rm amc}=\\mu_0 h_{\\rm amc}=12.3\\,{\\rm nH},\\qquad f_0=\\frac{1}{2\\pi\\sqrt{L_{\\rm amc}C_{\\rm gap}}}=1.626\\,{\\rm GHz}",
+    "D_{\\max}=\\frac{4\\pi A}{\\lambda_0^2}=10.13\\,{\\rm dBi}\\;(@\\,1.615\\,{\\rm GHz},\\;A=168\\times 168\\,{\\rm mm}^2)",
+    "E_{\\rm RHCP}=\\frac{E_\\theta+jE_\\phi}{\\sqrt{2}},\\qquad {\\rm AR}_{\\rm dB}=20\\log_{10}\\!\\left(\\frac{|E_{\\rm RHCP}|+|E_{\\rm LHCP}|}{||E_{\\rm RHCP}|-|E_{\\rm LHCP}||}\\right)",
+    "\\eta_{\\rm rad}=\\frac{P_{\\rm rad}}{P_{\\rm acc}}=90.6\\text{--}94.2\\%,\\qquad \\left|\\frac{P_{\\rm acc}-P_{\\rm rad}-P_{\\rm loss}}{P_{\\rm acc}}\\right|\\le 0.08\\%",
+    "G_{\\rm sys}=G_{\\rm core}-{\\rm IL}_{\\rm feed}=7.59\\text{--}8.66\\,{\\rm dBic}\\;({\\rm IL}_{\\rm feed}=1.33\\,{\\rm dB})"
+  ]
 }
 };

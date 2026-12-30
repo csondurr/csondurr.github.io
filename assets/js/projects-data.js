@@ -1300,5 +1300,53 @@ window.PROJECTS = [
     ],
     "tools": ["CST Studio Suite 2025", "Keysight ADS 2025", "KiCad 9.0", "OpenSCAD", "Python", "EMC Near-Field", "10 MHz–18 GHz", "4-Layer FR4"],
     "related": ["uwb-drgh-218", "5g-wideslot-mimo-antenna-fr4", "cm-pass-6g-fr3-antenna"]
+  },
+  {
+    "order": 26,
+    "id": "PRJ-26",
+    "slug": "lband-antenna",
+    "title": "FREKDAL L-Band AMC RHCP",
+    "subtitle": "1.52–1.71 GHz Ultra-Low-Profile Air-Cavity AMC RHCP Satellite Antenna on Standard 2-Layer FR4",
+    "category": "Satellite & Metasurface Antennas",
+    "group": "antenna",
+    "period": "December 2026",
+    "status": "0-PEC CST 2025 verified, 4-PCB JLCPCB Gerbers",
+    "visual": "antenna",
+    "github": "https://github.com/csondurr/LBand-Antenna",
+    "summary": "An open-source, ultra-low-profile (18.0 mm ≈ λ0/10.3) L-band RHCP satellite antenna covering Inmarsat (1525–1559 MHz), GPS L1 (1575.42 MHz), Iridium (1616–1626.5 MHz), and NOAA HRPT / Meteor-M (1698–1710 MHz) using four standard 2-layer FR-4 PCBs with zero PEC. Combines a 6×6 air-cavity AMC metasurface (32.4% ±90° phase bandwidth, −0.64 dB loss), a copper-lined shallow FR-4 cavity (168×168×18 mm), and a symmetric crossed bowtie dipole driven by a TTM/Anaren X3C14F1-03S 90° hybrid and two Johanson 1720BL15B0050 baluns—achieving 8.92–9.99 dBic core gain (7.59–8.66 dBic full-system co-sim), 90.6–94.2% radiation efficiency, >21 dB F/B ratio, and >99.92% closed power balance across all three FR-4 tolerance corners.",
+    "metrics": [
+      { "value": "9.99 / 8.66 dBic", "label": "Peak RHCP gain (CST 35 µm core / full-system co-sim)" },
+      { "value": "90.6–94.2%", "label": "Radiation efficiency on lossy FR-4 (tan δ = 0.022, 0 PEC)" },
+      { "value": "0.14–0.93 dB", "label": "Core Axial Ratio (0.92–1.30 dB worst-case full-system)" },
+      { "value": ">21 dB / 99.92%", "label": "Front-to-back ratio & CST energy power balance closure" }
+    ],
+    "mission": "FREKDAL L-Band AMC RHCP replaces bulky QFH helices and parabolic dishes for amateur satellite and SDR operators with a backpack-ready, 18 mm thick open-source planar RHCP antenna that anyone can fabricate on low-cost 2-layer FR-4.",
+    "challenge": "Solid 1.6 mm FR-4 AMC reflectors suffer from narrow 5.4% phase bandwidth and ~−6 dB reflection loss (~75% dielectric heating) at 1.6 GHz. Achieving >90% efficiency, >20 dB F/B, and <1.5 dB AR across 1.52–1.71 GHz (11.8% FBW) on lossy FR-4 requires air-cavity energy storage, shallow-cavity edge suppression, and a low-loss quadrature SMD feed network.",
+    "formula": "FBW_±90° ≈ 2π h_amc / λ0 = 32.4%,   D_max = 4π A / λ0² = 10.13 dBi,   P_acc = P_rad + P_loss (±0.08%)",
+    "architecture": [
+      { "title": "6×6 air-cavity via-less AMC metasurface (164×164 mm, 0.8 mm FR-4)", "text": "Suspending 36 square copper patches (25.44 mm, p = 26.5 mm, g = 1.06 mm) 9.0 mm above the ground plane stores >90% of magnetic energy in air, expanding the ±90° reflection phase band to 1.385–1.912 GHz (32.4% FBW) with only −0.64 dB loss." },
+      { "title": "Shallow copper-lined FR-4 perimeter cavity (168×168×18.0 mm)", "text": "Four standard 0.8 mm FR-4 wall strips lined with 1 oz copper and 8 mm (<λ0/20) stitching vias suppress edge diffraction, pushing F/B ratio to 20.8–23.4 dB and aperture efficiency near the theoretical uniform limit." },
+      { "title": "Symmetric orthogonal crossed bowtie radiator (88.4×88.4 mm, 0.8 mm FR-4)", "text": "Identical X-axis (F.Cu) and Y-axis (B.Cu) bowtie dipoles (L = 34.2 mm, W_out = 26.0 mm) suspended 6.8 mm above the AMC on M3 Nylon PA66 standoffs deliver wideband impedance match (S11 = −11.5 to −23.4 dB) and pure IEEE Std 145 RHCP." },
+      { "title": "Single-SMA SMD quadrature feed (01_Bottom_Feed_PCB, 1.0 mm FR-4)", "text": "Integrates a datasheet-verified TTM/Anaren X3C14F1-03S 90° hybrid (5.08×3.18 mm, <0.25 dB IL), 0805 50 Ω termination, and two 0°/180° rotated Johanson 1720BL15B0050 1:1 baluns with 0.00 mm phase-length matching and 4 isolated differential feed vias." }
+    ],
+    "methods": [
+      { "title": "ZERO-PEC CST Studio Suite 2025 full-wave verification", "text": "Modeled exclusively with lossy Annealed Copper (σ = 5.8×10^7 S/m, 0.035 mm 1 oz), lossy FR-4 (εr = 4.35, tan δ = 0.022), and 8 M3 Nylon PA66 standoffs, closing the 1D power balance to >99.92% across all 5 monitor frequencies." },
+      { "title": "3-corner FR-4 manufacturing tolerance sweep", "text": "Verified nominal (4.35 / 0.022), low-εr (4.20 / 0.020), and worst-case high-loss (4.60 / 0.025) FR-4 corners—maintaining S11 ≤ −11.3 dB, AR ≤ 0.49 dB, and F/B ≥ 21.1 dB across the entire 1.52–1.71 GHz band." },
+      { "title": "Full-system RF cascade co-simulation", "text": "Cascaded CST 35 µm S-parameters and farfields with FR-4 50 Ω microstrip loss (0.48 dB), X3C14F1-03S (0.25 dB), and 1720BL15B0050 (0.60 dB) under worst-case ±0.60 dB / ±4.5° imbalance, predicting 7.59–8.66 dBic system gain and 0.92–1.30 dB AR." },
+      { "title": "3-round Red Team audited RS-274X Gerbers & vector PDF", "text": "Generated 4 JLCPCB-ready 2-layer Gerber+Drill ZIPs and a 5-page Gerber-parsed vector PDF with 4× RF feed zoom-in, verified for zero shorts, ≥0.26 mm clearance, and explicit RHCP differential polarity mapping." }
+    ],
+    "results": [
+      "AMC unit cell verified at f0 = 1.626 GHz with 527 MHz (32.4%) ±90° phase bandwidth and −0.64 dB loss on real lossy FR-4.",
+      "Gerber-synced 0.035 mm (1 oz) copper full-wave model achieved S11 = −12.46 to −23.41 dB, 8.92–9.99 dBic core RHCP gain, 0.14–0.93 dB AR, and 20.8–22.6 dB F/B across 1.52–1.71 GHz.",
+      "Confirmed 90.6–94.2% radiation efficiency and >99.92% closed power balance across nominal, low-εr (4.20), and worst-case high-loss (4.60, tan δ = 0.025) FR-4 corners.",
+      "Full-system RF co-simulation (1.33 dB total feed loss, ±0.60 dB / ±4.5° worst-case imbalance) predicts 7.59–8.66 dBic realized RHCP gain and 0.92–1.30 dB Axial Ratio.",
+      "Published all 5 CST models with results, 4 JLCPCB Gerber ZIPs, 5-page vector PDF, Python scripts, BOM, and VNA/Spinning-Linear test guide on GitHub."
+    ],
+    "limitations": [
+      "Core 3D CST simulations use balanced discrete ports at the dipole feed gaps; the underside SMD hybrid/balun network and vertical differential wires are evaluated via datasheet S-parameter co-simulation rather than a single monolithic 3D solve.",
+      "Physical prototype VNA S11 and Spinning-Linear Axial Ratio bench measurements after JLCPCB fabrication are the next experimental validation step."
+    ],
+    "tools": ["CST Studio Suite 2025", "Python", "RS-274X Gerbers", "AMC Metasurface", "L-Band Satellite", "1.52–1.71 GHz", "RHCP", "2-Layer FR4"],
+    "related": ["openvnf-18g", "5g-wideslot-mimo-antenna-fr4", "uwb-drgh-218"]
   }
 ];

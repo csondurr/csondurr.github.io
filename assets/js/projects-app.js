@@ -104,6 +104,13 @@
       source: "https://github.com/csondurr/OPENVNF",
       position: "center"
     },
+    "lband-antenna": {
+      src: "/assets/images/projects/lband-antenna/cover.jpg",
+      alt: "FREKDAL 1.52–1.71 GHz ultra-low-profile air-cavity 6×6 AMC RHCP satellite antenna prototype on standard FR-4 in a microwave laboratory",
+      credit: "Cem Sondur · FREKDAL L-Band AMC RHCP archive",
+      source: "https://github.com/csondurr/LBand-Antenna",
+      position: "center"
+    },
     "cem-computable-electromagnetic-medium": {
       src: "https://commons.wikimedia.org/wiki/Special:FilePath/Split-ring_resonator_array_10K_sq_nm.jpg?width=1400",
       alt: "Physical split-ring resonator metamaterial array constructed on fiberglass circuit boards",

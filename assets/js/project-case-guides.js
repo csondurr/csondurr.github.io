@@ -215,5 +215,18 @@ window.PROJECT_CASE_GUIDES = Object.freeze({
   "math": "Midpoint virtual ground doubles differential loop SRF to ~22.0 GHz, a 12-via ground isolation fence suppresses Ez–H crosstalk to −60.98 dB, and 2x-Thru de-embedding cancels coax cable and glass-weave phase skew to 45.4 dB median CMRR at 18 GHz.",
   "evidence": "Converged 5-port CST Studio Suite 2025 .s5p matrix, Keysight ADS 2025 netlist, 0-DRC KiCad 9.0 Gerbers, OpenSCAD handle, Python verification scripts, and IEEE DOCX/PDF manuscript",
   "caution": "All S-parameters, isolation, and ESR_H figures are converged full-wave CST 2025 and ADS 2025 simulations with realistic lossy copper and FR4; physical VNA bench characterization after PCB fabrication is the next experimental step."
+},
+"lband-antenna": {
+  "question": "How can an open-source 1.52–1.71 GHz planar RHCP satellite antenna achieve >90% radiation efficiency and ~8.6 dBic system gain on cheap, lossy 2-layer FR-4 at only 18 mm thickness?",
+  "plain": "FREKDAL pairs a 6×6 air-cavity AMC metasurface (9 mm air gap) inside a shallow 18 mm copper-lined FR-4 cavity with a symmetric crossed bowtie dipole driven by a 90° SMD hybrid and two 1:1 baluns.",
+  "steps": [
+    "Verify the via-less AMC unit cell in CST 2025 (f0 = 1.626 GHz, 32.4% ±90° phase band, −0.64 dB loss on lossy FR-4, 0 PEC)",
+    "Simulate the full 3D Gerber-synced 0.035 mm copper model across 3 FR-4 tolerance corners (εr = 4.20, 4.35, 4.60) with >99.92% closed power balance",
+    "Cascade the CST S-parameters with TTM/Anaren X3C14F1-03S and Johanson 1720BL15B0050 losses/imbalances (7.59–8.66 dBic, 0.92–1.30 dB AR)",
+    "Release 4 Red Team audited JLCPCB 2-layer Gerber ZIPs, a 5-page vector Gerber PDF, BOM, and RHCP assembly/VNA guide"
+  ],
+  "math": "Air-cavity inductance expands AMC ±90° phase bandwidth to 32.4% while keeping dielectric loss under 0.65 dB, and the 168×168×18 mm shallow cavity drives aperture efficiency near the 10.13 dBi uniform limit.",
+  "evidence": "5 full-wave CST Studio 2025 models with results, 4 JLCPCB Gerber+Drill ZIPs, 5-page vector PDF, Python build/co-sim scripts, and BOM/assembly guide",
+  "caution": "Core 3D EM metrics are verified in CST 2025 with 0 PEC and lossy FR-4, while SMD feed-network effects are evaluated via datasheet co-simulation; physical VNA S11 and Spinning-Linear AR measurements after PCB fabrication are the next step."
 }
 });
