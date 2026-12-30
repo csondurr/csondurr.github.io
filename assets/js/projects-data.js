@@ -1252,5 +1252,53 @@ window.PROJECTS = [
     ],
     "tools": ["CST Studio Suite 2025", "AutoCAD", "3D STEP / CNC", "Python", "UWB Antennas", "Double-Ridged Horn", "2–18 GHz", "50 Ω SMA"],
     "related": ["5g-wideslot-mimo-antenna-fr4", "vivaldi-antenna-balun", "lpda-antenna"]
+  },
+  {
+    "order": 25,
+    "id": "PRJ-25",
+    "slug": "openvnf-18g",
+    "title": "OpenVNF-18G (FREKDAL)",
+    "subtitle": "10 MHz–18 GHz Open-Source Vector Near-Field EMC Probe & Calibration Kit on 4-Layer FR4",
+    "category": "EMC & Microwave Instrumentation",
+    "group": "antenna",
+    "period": "December 2026",
+    "status": "0-DRC KiCad 9.0, CST & ADS verified, IEEE paper",
+    "visual": "antenna",
+    "github": "https://github.com/csondurr/OPENVNF",
+    "summary": "An open-source 10 MHz–18 GHz vector near-field EMC probe and 50 Ω calibration kit engineered from first principles on standard 0.80 mm 4-layer FR4 (JLC04081H-3313, OSP finish) at ~$112–$161 BOM—replacing $3,000–$8,000 commercial sets. Combines a 0.85 mm two-port differential shielded stripline H-loop (virtual-ground SRF ≈ 22.0 GHz) with a via-isolated Ez monopole achieving −60.98 dB worst-case E-to-H mutual coupling across 0.1–18 GHz, 0.019 dB mesh convergence at 18 GHz, 0.99064 passivity, 0.036 dB CST–ADS agreement, 0-DRC KiCad 9.0 Gerbers, 3D-printable handle, realistic VNA de-embedding, and an IEEE manuscript.",
+    "metrics": [
+      { "value": "−60.98 dB", "label": "Worst-case Ez–H isolation (0.1–18 GHz, CST 5-port)" },
+      { "value": "0.019 dB", "label": "Mesh convergence delta @ 18 GHz (14 vs 18 cells/λ)" },
+      { "value": "22.0 GHz", "label": "Differential virtual-ground SRF (zero in-band resonance)" },
+      { "value": "0 DRC / 0.036 dB", "label": "KiCad 9.0 Gerbers & CST–ADS 18 GHz agreement" }
+    ],
+    "mission": "OpenVNF-18G (FREKDAL) democratizes wideband 18 GHz EMC near-field diagnostics by delivering a fully reproducible, open-hardware 4-layer FR4 vector probe and IEC TS 61967-3 / IEEE Std 1309 calibration kit with complete CST Studio 2025, Keysight ADS 2025, KiCad 9.0, OpenSCAD, and IEEE documentation.",
+    "challenge": "Spanning 10 MHz–18 GHz (1800:1) on lossy FR4 (tan δ = 0.020) without narrowband planar baluns (λg/4 ≈ 3.7 m at 10 MHz), ENIG nickel skin-depth losses (δ_Cu = 0.49 µm @ 18 GHz), E-to-H crosstalk, or coarse glass-weave differential phase skew requires co-optimizing differential stripline physics, Hammerstad roughness, via-fence isolation, and 2x-Thru VNA de-embedding.",
+    "formula": "f_SRF,diff ≈ c0 / (2π D √ε_eff) ≈ 22.0 GHz,   kr = 1 + (2/π)arctan(1.4(Rq/δ)^2) = 1.8333,   κ(C_2x2) = 1.0592",
+    "architecture": [
+      { "title": "Differential shielded stripline H-loop (D = 0.85 mm, virtual-ground SRF ≈ 22.0 GHz)", "text": "Two-port differential excitation enforces a midpoint virtual electric wall, doubling the self-resonant frequency compared to single-ended loops and achieving ±0.67 dB self-equalized flatness across 10–18 GHz on 40 mm JLC04081H-3313 FR4 (W50 = 0.139 mm)." },
+      { "title": "Via-isolated Ez monopole (−60.98 dB E-to-H isolation)", "text": "Relocated the Ez monopole to x = 15.05 mm behind a 12-via ground isolation fence (x = 14.30 mm, 0.70 mm pitch) with open tip apertures and 0.35 mm outer-copper pullback, improving worst-case |S_Ez,Hd| from −8.43 dB to −60.98 dB across 0.1–18 GHz." },
+      { "title": "L2-voided 50 mm L1→L3 calibration microstrip & 2x-Thru coupon", "text": "Voiding L2 beneath the calibration traces references L1 directly to L3 (h = 0.61 mm, W50 = 1.136 mm), achieving 6× better etch tolerance, |S11| ≤ −22.01 dB in CST (−30.29 dB in ADS), and 0.036 dB CST–ADS insertion-loss agreement at 18 GHz." },
+      { "title": "Production KiCad 9.0 Gerbers, 0.80 mm SMAs & 3D-printed ferrite handle", "text": "Both standalone PCBs pass KiCad 9.0.7 DRC with 0 errors and 0 unconnected nets, strictly specifying OSP finish (zero ENIG nickel), datasheet-verified 0.80 mm 18 GHz SMAs (Amphenol 132432 / Cinch 142-0701-881), Fair-Rite 2643000801 cable chokes, and 50–75 µm UV-epoxy tip protection." }
+    ],
+    "methods": [
+      { "title": "ZERO-PEC CST Studio Suite 2025 5-port full-wave verification", "text": "Modeled true Hammerstad rough copper (Rq = 0.80 µm, kr = 1.8333, σ_eff = 1.726 × 10^7 S/m), layer-specific FR4 (3313 PP εr = 4.05, Core εr = 4.40), Solid.Insert copper preservation, and fine meshing (14 vs 18 cells/λ convergence)." },
+      { "title": "Keysight ADS 2025 (hpeesofsim) lossy transmission-line co-verification", "text": "Verified the full 40 mm 3313 stripline shaft (−3.83 dB @ 18 GHz; −2.87 dB incremental beyond the 10 mm CST tip) and 50 mm L1→L3 calibration microstrip across 10 MHz–25 GHz." },
+      { "title": "Realistic VNA de-embedding, 5,000-trial Monte Carlo & 2×2 calibration matrix", "text": "Evaluated 2x-Thru cable/glass-weave de-embedding under uncorrelated −110 dB VNA noise and ±0.65° connector repeatability (45.4 dB median CMRR @ 18 GHz), κ(C) = 1.0592 conditioning, and JCGM 100:2008 GUM uncertainty." },
+      { "title": "Native KiCad 9.0 CLI DRC & IEEE Transactions manuscript", "text": "Automated 0-error DRC verification, 10-layer JLCPCB Gerber ZIP + cropped vector PDF generation, and a complete 2-column IEEE manuscript (DOCX + PDF) with 14 native OMML/MathType equations." }
+    ],
+    "results": [
+      "Achieved −60.98 dB worst-case Ez–H differential isolation across 0.1–18 GHz in 5-port CST Studio 2025 (improved by +52.5 dB via the 12-via ground isolation fence).",
+      "Verified strict mesh convergence (0.362 dB @ 10 GHz, 0.019 dB @ 18 GHz between 14 and 18 cells/λ), passivity (max σ_max(S) = 0.99064 ≤ 1.0), and reciprocity (max |S − S^T| = 0.00380) on the exported 5×5 Touchstone .s5p matrix.",
+      "Demonstrated 0.036 dB insertion-loss agreement at 18 GHz between CST 3D and Keysight ADS 2025 on the L1→L3 calibration line (|S11| ≤ −22.01 dB CST / −30.29 dB ADS).",
+      "Confirmed GUM expanded calibration uncertainty U(k=2) = ±1.31 dB (≤ 6 GHz) and ±2.37 dB (6–18 GHz), with 45.4 dB median realistic post-de-embedding CMRR at 18 GHz.",
+      "Released 0-DRC KiCad 9.0 PCBs, JLCPCB Gerber ZIPs, vector Gerber PDFs, 5×5 .s5p, OpenSCAD handle, Python scripts, and IEEE DOCX/PDF paper under CERN-OHL-S-2.0 & MIT licenses."
+    ],
+    "limitations": [
+      "All reported S-parameters, ESR_H, and isolation metrics are full-wave CST 2025 and Keysight ADS 2025 simulations with realistic finite-conductivity metals and lossy FR4; physical VNA bench characterization after JLCPCB fabrication is the next experimental milestone.",
+      "Type-A repeatability (n = 6) in the GUM uncertainty budget is a pre-measurement placeholder until hardware bench testing is completed."
+    ],
+    "tools": ["CST Studio Suite 2025", "Keysight ADS 2025", "KiCad 9.0", "OpenSCAD", "Python", "EMC Near-Field", "10 MHz–18 GHz", "4-Layer FR4"],
+    "related": ["uwb-drgh-218", "5g-wideslot-mimo-antenna-fr4", "cm-pass-6g-fr3-antenna"]
   }
 ];

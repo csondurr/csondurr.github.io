@@ -97,6 +97,13 @@
       source: "https://github.com/csondurr/UWB-DRGH-218",
       position: "center"
     },
+    "openvnf-18g": {
+      src: "/assets/images/projects/openvnf-18g/cover.jpg",
+      alt: "OpenVNF-18G (FREKDAL) 10 MHz–18 GHz 4-layer FR4 vector near-field EMC probe in its 3D-printed split handle with ferrite chokes alongside the 50 mm L1-to-L3 calibration kit on an ESD workbench",
+      credit: "Cem Sondur · OpenVNF-18G (FREKDAL) archive",
+      source: "https://github.com/csondurr/OPENVNF",
+      position: "center"
+    },
     "cem-computable-electromagnetic-medium": {
       src: "https://commons.wikimedia.org/wiki/Special:FilePath/Split-ring_resonator_array_10K_sq_nm.jpg?width=1400",
       alt: "Physical split-ring resonator metamaterial array constructed on fiberglass circuit boards",

@@ -46,5 +46,15 @@ window.PROJECT_MATH={"engram":{"c":"\\mathbf e=\\mathbf H\\mathbf a,\\qquad a_n\
     "G_{\\rm realized}=D\\,\\eta_{\\rm rad}\\left(1-|S_{11}|^2\\right),\\qquad s_E=\\frac{B_{\\rm ap}^2}{8\\lambda L_{\\rm flare}}",
     "R_{s,{\\rm eff}}=\\sqrt{\\frac{\\pi f\\mu_0}{\\sigma}}\\left[1+\\frac{2}{\\pi}\\arctan\\!\\left(1.4\\left(\\frac{R_a}{\\delta}\\right)^2\\right)\\right]"
   ]
+},
+"openvnf-18g":{
+  "c":"f_{{\\rm SRF,diff}}\\approx\\frac{c_0}{2\\pi D\\sqrt{\\varepsilon_{\\rm eff}}}\\approx 22.0\\,{\\rm GHz},\\qquad |S_{E_z,H_d}|\\le -60.98\\,{\\rm dB}",
+  "e":[
+    "H_d(\\omega)=\\frac{j\\omega\\mu_0 A}{1+j(f/f_c)-(f/f_{{\\rm SRF,diff}})^2},\\qquad f_{{\\rm SRF,diff}}=2f_{{\\rm SRF,SE}}\\approx\\frac{c_0}{2\\pi D\\sqrt{\\varepsilon_{\\rm eff}}}",
+    "k_r=1+\\frac{2}{\\pi}\\arctan\\!\\left(1.4\\left(\\frac{R_q}{\\delta_{\\rm Cu}}\\right)^2\\right)=1.8333,\\qquad \\sigma_{\\rm eff}=\\frac{\\sigma_{\\rm Cu}}{k_r^2}=1.726\\times 10^7\\,{\\rm S/m}",
+    "S_{d1}=\\frac{S_{31}-S_{41}}{\\sqrt{2}},\\qquad S_{E_z,H_d}=\\frac{S_{53}-S_{54}}{\\sqrt{2}}\\le -60.98\\,{\\rm dB}",
+    "{\\rm ESR}_H(f)=20\\log_{10}\\!\\left|\\frac{S_{d1}(0^\\circ)}{S_{d1}(90^\\circ)}\\right|,\\qquad \\frac{\\|\\delta\\mathbf{x}\\|}{\\|\\mathbf{x}\\|}\\le\\kappa(\\mathbf{C})\\frac{\\|\\delta\\mathbf{V}\\|}{\\|\\mathbf{V}\\|}\\;(\\kappa=1.0592)",
+    "u_c=\\sqrt{\\sum_i u_i^2},\\qquad U(k=2)=\\pm 1.31\\,{\\rm dB}\\;(\\le 6\\,{\\rm GHz}),\\;\\pm 2.37\\,{\\rm dB}\\;(6\\text{--}18\\,{\\rm GHz})"
+  ]
 }
 };

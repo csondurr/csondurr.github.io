@@ -202,5 +202,18 @@ window.PROJECT_CASE_GUIDES = Object.freeze({
   "math": "Transverse resonance governs single-mode bandwidth, coaxial enclosure (s_ridge > D_out) eliminates lateral slot cavity modes, and Hammerstad–Bekkadal surface roughness sets the Ra ≤ 0.8 µm CNC finish requirement at 18 GHz.",
   "evidence": "Full-wave CST Studio Suite 2025 lossy-metal simulations, 5-variable optimization log, 3D STEP solid, 4-view AutoCAD DWG, and 101-point Wire-EDM CSV",
   "caution": "All reported RF metrics are full-wave CST Studio Suite 2025 simulations with realistic finite-conductivity metals; CNC fabrication and VNA/anechoic-chamber measurements are the next experimental step."
+},
+"openvnf-18g": {
+  "question": "How can an open-source 10 MHz–18 GHz vector near-field EMC probe achieve −60.98 dB E-to-H isolation, >22 GHz loop SRF, and IEC/IEEE calibration traceability on standard 0.80 mm four-layer FR4?",
+  "plain": "OpenVNF-18G (FREKDAL) pairs a 0.85 mm differential shielded stripline H-loop with a via-isolated Ez monopole on standard JLC04081H-3313 0.80 mm FR4 (OSP finish) alongside an L2-voided 50 mm L1→L3 calibration microstrip and 2x-Thru de-embedding coupon.",
+  "steps": [
+    "Synthesize the differential virtual-ground H-loop (SRF ≈ 22.0 GHz), causal FR4 dispersion, and Hammerstad rough-copper conductivity (σ_eff = 1.726×10⁷ S/m)",
+    "Verify the 5-port model in CST Studio Suite 2025 (0.019 dB mesh convergence @ 18 GHz, −60.98 dB Ez–H isolation, 0.99064 passivity) and cross-check with Keysight ADS 2025 (0.036 dB agreement)",
+    "Generate 0-DRC KiCad 9.0 PCBs, 10-layer JLCPCB Gerber ZIPs, cropped vector PDFs, and the 3D-printable OpenSCAD ferrite handle",
+    "Validate 2x-Thru VNA de-embedding under uncorrelated −110 dB noise, 2×2 calibration matrix conditioning (κ = 1.0592), GUM uncertainty, and publish the full IEEE manuscript"
+  ],
+  "math": "Midpoint virtual ground doubles differential loop SRF to ~22.0 GHz, a 12-via ground isolation fence suppresses Ez–H crosstalk to −60.98 dB, and 2x-Thru de-embedding cancels coax cable and glass-weave phase skew to 45.4 dB median CMRR at 18 GHz.",
+  "evidence": "Converged 5-port CST Studio Suite 2025 .s5p matrix, Keysight ADS 2025 netlist, 0-DRC KiCad 9.0 Gerbers, OpenSCAD handle, Python verification scripts, and IEEE DOCX/PDF manuscript",
+  "caution": "All S-parameters, isolation, and ESR_H figures are converged full-wave CST 2025 and ADS 2025 simulations with realistic lossy copper and FR4; physical VNA bench characterization after PCB fabrication is the next experimental step."
 }
 });

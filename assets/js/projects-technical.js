@@ -1899,5 +1899,66 @@ window.PROJECT_TECHNICAL = {
     { "title": "3D farfield & power-balance audit", "text": "Verify Directivity, Realized Gain (4.78–17.97 dBi), η_tot = η_rad(1−|S11|²), Smith Chart, and Group Delay." },
     { "title": "CNC CAD production release", "text": "Export 3D STEP, 4-view ISO AutoCAD DWG, and 101-point Wire-EDM CSV to GitHub." }
   ]
+},
+"openvnf-18g": {
+  "decisions": [
+    {
+      "decision": "Two-port differential shielded stripline H-loop (D = 0.85 mm) instead of planar Marchand balun",
+      "rationale": "A planar λg/4 balun exceeds 3.7 m at 10 MHz on FR4. Differential excitation creates a midpoint virtual electric wall, doubling SRF to ~22.0 GHz while stacking physical Faraday shielding with differential CMRR.",
+      "tradeoff": "Requires 2-port VNA virtual-balun subtraction (via 2x-Thru de-embedding) for full 18 GHz CMRR; 1-port SA users are served via the onboard TC1-1-13MA+ low-band option."
+    },
+    {
+      "decision": "Relocate Ez monopole to x = 15.05 mm behind a 12-via ground isolation fence (x = 14.30 mm)",
+      "rationale": "Placing Ez between H+ and H− yielded −8.43 dB mutual coupling at 18 GHz. Moving Ez behind a 0.70 mm-pitch GND isolation wall suppressed worst-case |S_Ez,Hd| to −60.98 dB across 0.1–18 GHz.",
+      "tradeoff": "Widens the probe nose slightly from 5.0 mm to 5.6 mm while preserving sub-millimeter spatial registration."
+    },
+    {
+      "decision": "Strictly OSP surface finish + 0.80 mm 18 GHz SMAs (Amphenol 132432 / Cinch 142-0701-881)",
+      "rationale": "At 18 GHz (δ_Cu = 0.49 µm), ENIG's 3–6 µm ferromagnetic nickel adds 20–40% conductor loss; standard 1.60 mm SMAs leave a 0.80 mm air gap on 0.80 mm FR4.",
+      "tradeoff": "OSP requires clean soldering and 50–75 µm UV-epoxy tip encapsulation for long-term oxidation and ESD protection."
+    }
+  ],
+  "theory": [
+    {
+      "title": "Differential Virtual-Ground Self-Resonant Frequency",
+      "equation": "f_SRF,diff = 2 f_SRF,SE ≈ c0 / (2π D √ε_eff) ≈ 22.0 GHz",
+      "variables": "D = 0.85 mm, ε_eff = 4.11 (JLC04081H-3313), c0 = 2.998×10⁸ m/s.",
+      "explanation": "Differential symmetry forces a virtual ground at the loop midpoint, cutting resonant electrical length in half.",
+      "why": "Keeps the entire 100 MHz–18 GHz band strictly below loop self-resonance."
+    },
+    {
+      "title": "Hammerstad–Bekkadal Copper Roughness (Rq = 0.80 µm @ 18 GHz)",
+      "equation": "kr = 1 + (2/π) arctan(1.4 (Rq/δ_Cu)²) = 1.8333,   σ_eff = σ_Cu / kr² = 1.726×10⁷ S/m",
+      "variables": "δ_Cu = 0.49 µm @ 18 GHz, σ_Cu = 5.8×10⁷ S/m, Rq = 0.80 µm.",
+      "explanation": "Accounts for excess ohmic loss when copper surface roughness exceeds the 18 GHz skin depth.",
+      "why": "Directly applied to all copper conductors in the converged 5-port CST Studio 2025 model."
+    },
+    {
+      "title": "Mixed-Mode Coupling & Ez–H Differential Isolation",
+      "equation": "Sd1 = (S31 − S41)/√2,   S_Ez,Hd = (S53 − S54)/√2 ≤ −60.98 dB",
+      "variables": "Ports 1–2 = CalLine, Ports 3–4 = H+/H−, Port 5 = Ez.",
+      "explanation": "Extracts pure antisymmetric magnetic flux linkage while verifying < −60 dB crosstalk from the electric channel.",
+      "why": "Guarantees decoupled simultaneous (Hy, Ez) reconstruction."
+    },
+    {
+      "title": "2×2 Complex Calibration Matrix & GUM Uncertainty",
+      "equation": "‖δx‖/‖x‖ ≤ κ(C) ‖δV‖/‖V‖ (κ = 1.0592),   U(k=2) = ±1.31 / ±2.37 dB",
+      "variables": "κ(C) = matrix condition number, uc = RSS standard uncertainty.",
+      "explanation": "Bounds field-inversion error amplification and quantifies full JCGM 100:2008 calibration uncertainty.",
+      "why": "Provides IEC TS 61967-3 and IEEE Std 1309 metrological traceability."
+    }
+  ],
+  "workDone": [
+    "Derived the differential shielded stripline loop SRF, causal Djordjevic–Sarkar FR4 dispersion, Hammerstad rough-copper conductivity (kr = 1.8333, σ_eff = 1.726×10⁷ S/m), and asymmetric JLC04081H-3313 50-Ω geometry (W50 = 0.139 mm stripline, W50 = 1.136 mm L1→L3 CalLine).",
+    "Verified the full 5-port model in CST Studio Suite 2025 (ZERO PEC, Solid.Insert copper preservation) with 0.019 dB mesh convergence at 18 GHz, −60.98 dB Ez–H isolation, 0.99064 passivity, 0.00380 reciprocity, and 0.036 dB insertion-loss agreement with Keysight ADS 2025.",
+    "Built and DRC-verified two standalone 4-layer KiCad 9.0 PCBs (0 errors, 0 unconnected), exported 10-layer JLCPCB Gerber ZIPs + cropped vector Gerber PDFs, designed the 3D-printable OpenSCAD ferrite handle, and wrote a realistic VNA de-embedding script.",
+    "Authored and published a complete 2-column IEEE Transactions manuscript (DOCX + PDF with 14 native OMML/MathType equations) alongside all open-source files under CERN-OHL-S-2.0 and MIT licenses."
+  ],
+  "workflow": [
+    { "title": "First-principles EM & FR4 synthesis", "text": "Compute differential SRF, causal FR4 dispersion, Hammerstad roughness, and 50-Ω 3313 dimensions." },
+    { "title": "Converged 5-port CST & ADS co-verification", "text": "Verify 0.019 dB mesh convergence, −60.98 dB Ez–H isolation, passivity, reciprocity, and 0.036 dB ADS agreement." },
+    { "title": "0-DRC KiCad 9.0 PCB & Gerber release", "text": "Generate 4-layer JLC04081H-3313 OSP Gerbers, cropped vector PDFs, and 3D-printable ferrite handle." },
+    { "title": "Calibration, de-embedding & IEEE paper", "text": "Deliver 2x-Thru VNA de-embedding, GUM uncertainty budget, 5×5 .s5p, and full IEEE DOCX/PDF manuscript." }
+  ]
 }
 };
