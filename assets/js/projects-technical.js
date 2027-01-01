@@ -2014,5 +2014,90 @@ window.PROJECT_TECHNICAL = {
     { "title": "Full-system SMD feed co-simulation", "text": "Cascade X3C14F1-03S + 2× 1720BL15B0050 losses and worst-case amplitude/phase imbalance." },
     { "title": "3-round Red Team Gerber release", "text": "Export 4 JLCPCB 2-layer ZIPs, 5-page vector PDF, BOM, and RHCP assembly/test documentation." }
   ]
+},
+"quad-port-multi-band-rhcp-gnss-antenna": {
+  "decisions": [
+    {
+      "decision": "Frequency-independent 4-arm 64° bowtie (h = 42 mm) instead of stacked dual-band circular patches",
+      "rationale": "Stacked patches suffer from narrow bandwidth, probe-inductance bottlenecks, and 8–10 mm inter-band ΔPCO. A single-plane 64° bowtie delivers flat ~105 Ω resistance and 666 MHz continuous −15 dB bandwidth (1.134–1.800 GHz) with 95.6–96.7% radiation efficiency on lossy FR-4.",
+      "tradeoff": "Increases overall height to 43.7 mm (still more compact and 10× lighter than 60–90 mm CNC aluminum choke rings)."
+    },
+    {
+      "decision": "4× 42 mm 75 Ω RG-179 coax feeds as native λg/4 impedance transformers instead of 50 Ω RG-405",
+      "rationale": "At 1.227 GHz, 42 mm of 50 Ω RG-405 (VF = 0.695) inverts 114 Ω down to 21.9 Ω. Using 75 Ω RG-179 turns the vertical feed cable itself into a built-in quarter-wave transformer (75²/105–114 ≈ 49.3–53.6 Ω), delivering a direct 50 Ω interface at the bottom PCB.",
+      "tradeoff": "Requires phase-matched (±0.5 mm) 75 Ω RG-179 PTFE miniature coax assemblies."
+    },
+    {
+      "decision": "Air-suspended dual-band concentric EBG choke-ring (h = 10 mm, 16× M3 brass standoffs)",
+      "rationale": "Thin 1.6 mm FR-4 mushroom EBG yields <1.5% stopband width at L-band. Raising two concentric copper rings 10 mm on M3 brass vias yields L = 12.57 nH and >25% fractional TM0 surface-wave stopbands for both L1 and L2/L5.",
+      "tradeoff": "Requires 16× M3×10 mm brass standoffs with mask-opened copper pads on PCB-1 and PCB-2."
+    }
+  ],
+  "theory": [
+    {
+      "title": "Quad-Port C4 Active Reflection & Sequential Phase",
+      "equation": "S_act,1(f) = S11 − j S21 − S31 + j S41 ≤ −17.81 dB",
+      "variables": "Fourfold 0° / −90° / −180° / −270° excitation across 1.164–1.610 GHz (VSWR 1.088–1.295).",
+      "explanation": "Sequential phase excitation cancels asymmetric higher-order modes and locks broadband active match across all GNSS constellations.",
+      "why": "Delivers 666 MHz continuous −15 dB bandwidth (1.1344–1.8000 GHz) from a single planar FR-4 radiator."
+    },
+    {
+      "title": "Native Quarter-Wave Coaxial Impedance Transformation",
+      "equation": "Z_bottom = Z0² / Z_ant = 75² / (105–114 Ω) = 49.3–53.6 Ω",
+      "variables": "42 mm 75 Ω RG-179 PTFE coax (VF ≈ 0.70, electrical length ≈ λg/4 at L2).",
+      "explanation": "Converts the native 105–114 Ω bowtie impedance directly to 50 Ω at the bottom ground plane without extra matching networks.",
+      "why": "Eliminates the 21.9 Ω mismatch caused by 50 Ω RG-405 vertical feed cables."
+    }
+  ],
+  "workDone": [
+    "Engineered and simulated the 3-PCB air-gap 4-arm 64° bowtie + dual-band EBG choke-ring in CST Studio Suite 2025 with zero PEC (1 oz annealed copper, lossy FR-4 tan δ = 0.02, lossy 2.1 pF Rs = 0.7 Ω 0603 SMD capacitors).",
+    "Verified 666 MHz continuous −15 dB active RHCP bandwidth (1.1344–1.8000 GHz), −17.81 to −30.47 dB active S11, 1.088–1.295 VSWR, and 95.6–96.7% radiation efficiency.",
+    "Passed an independent Red-Team Gerber audit (adding Ø3.2 mm RF antipads, Ø6.2 mm brass standoff solder mask openings, rotated bridged 0603 pads, and PTH/NPTH separation) and published 3 FREKDAL JLCPCB Gerber ZIPs, BOM, and assembly/test guide."
+  ],
+  "workflow": [
+    { "title": "Frequency-independent radiator synthesis", "text": "Replace narrowband stacked patches with a 4-arm 64° bowtie at h = 42 mm + 4× 2.1 pF 0603 series capacitors." },
+    { "title": "Zero-PEC 4-port CST verification", "text": "Verify active S11 < −17.8 dB, VSWR < 1.30, and 95.6–96.7% efficiency across L5/L2/E6/L1/G1." },
+    { "title": "Red-Team Gerber & feed-line audit", "text": "Release 3 FREKDAL Gerber ZIPs and specify 42 mm 75 Ω RG-179 native λg/4 coaxial feeds." }
+  ]
+},
+"serrated-yagi-uda": {
+  "decisions": [
+    {
+      "decision": "Comb-loaded corrugated slow-wave 146 MHz elements instead of meander-line or full-size aluminum rods",
+      "rationale": "Meander lines fold currents antiparallel and collapse efficiency. A 6 mm central copper spine with periodic 18 mm perpendicular teeth and 6 mm air slots (>> 1.6 mm FR-4) cuts wingspan by ~23% (74.2 cm) while preserving 92.54% radiation efficiency.",
+      "tradeoff": "Requires 46 mm wide FR-4 wing strips with triangular root gussets and Ø4 mm fiberglass spar sockets for wind rigidity."
+    },
+    {
+      "decision": "90° orthogonal Cross-PCB 146/435 MHz layout + integrated 10 W+ Butterworth diplexer",
+      "rationale": "Eliminates 3rd-harmonic (435/145 = 3.00) cross-band interference (−77.9 dB / −74.4 dB isolation), mitigates LEO Faraday fading, and replaces bulky $50 external diplexer boxes with a single 50 Ω SMA port.",
+      "tradeoff": "Uses slot-and-tab interlocking orthogonal FR-4 panels."
+    }
+  ],
+  "theory": [
+    {
+      "title": "Corrugated Slow-Wave Phase Velocity Reduction",
+      "equation": "β L = (ω / v_p) L,   g_slot = 6.0 mm >> h_FR4 = 1.6 mm",
+      "variables": "6.0 mm central spine, 18.0 mm teeth, 12.0 mm pitch on 1.6 mm FR-4.",
+      "explanation": "Periodic comb loading increases effective electrical length while keeping >94% of the electric field in air (<0.20 dB dielectric loss).",
+      "why": "Shortens the 146 MHz driven element from 96.5 cm to 74.2 cm (−23%) with 8.33 dBi directivity and 92.54% radiation efficiency."
+    },
+    {
+      "title": "Orthogonal Cross-PCB Polarization Isolation",
+      "equation": "|S21|_146 = −77.9 dB,   |S21|_435 = −74.4 dB",
+      "variables": "90° orthogonal 146 MHz and 435 MHz Yagi planes sharing a common boom.",
+      "explanation": "Geometric orthogonality suppresses 3rd-harmonic cross-coupling by >74 dB without complex trap networks.",
+      "why": "Enables simultaneous full-duplex LEO satellite uplink/downlink through a single integrated diplexer."
+    }
+  ],
+  "workDone": [
+    "Designed and verified the 146/435 MHz corrugated slow-wave Cross-PCB Yagi-Uda in CST Studio Suite 2025 with zero PEC and lossy 1.6 mm FR-4 (8.33 dBi / 6.34 dBi gain, −20.31 dB S11, 92.54% efficiency, −77.9 / −74.4 dB isolation).",
+    "Integrated printed Hairpin matches and a 10 W+ 4-component Butterworth diplexer directly on the boom behind a single 50 Ω SMA connector ($5.78 unit BOM at 100 pcs).",
+    "Designed a 220×220 mm 3D-printable IP65 weatherproof hub & CG-balanced pistol grip (~0.1 N·m wrist torque, ~415 g, 35 cm flat-pack) and published Gerbers, vector technical drawing PDF, and IEEE Std 149-2021 NanoVNA test guide."
+  ],
+  "workflow": [
+    { "title": "Slow-wave comb synthesis", "text": "Tune periodic 18 mm comb teeth on 1.6 mm FR-4 for −23% wingspan and 92.54% efficiency at 146 MHz." },
+    { "title": "Orthogonal Cross-PCB & diplexer integration", "text": "Combine 90° 435 MHz OWA array (−77.9 dB isolation) with printed Hairpin matches and 10 W+ Butterworth diplexer." },
+    { "title": "Ergonomic IP65 CAD & Gerber release", "text": "Release Red-Team verified Gerbers, vector PDF, CG pistol grip CAD, and NanoVNA acceptance procedure." }
+  ]
 }
 };

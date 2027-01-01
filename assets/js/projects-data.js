@@ -1348,5 +1348,96 @@ window.PROJECTS = [
     ],
     "tools": ["CST Studio Suite 2025", "Python", "RS-274X Gerbers", "AMC Metasurface", "L-Band Satellite", "1.52–1.71 GHz", "RHCP", "2-Layer FR4"],
     "related": ["openvnf-18g", "5g-wideslot-mimo-antenna-fr4", "uwb-drgh-218"]
+  },
+  {
+    "order": 27,
+    "id": "PRJ-27",
+    "slug": "quad-port-multi-band-rhcp-gnss-antenna",
+    "title": "FREKDAL Quad-Port Multi-Band RHCP GNSS",
+    "subtitle": "L5 / L2 / E6 / L1 / G1 Frequency-Independent 4-Arm Bowtie + Dual-Band EBG Choke-Ring on 0.8 mm FR-4",
+    "category": "GNSS & Metamaterial Antennas",
+    "group": "antenna",
+    "period": "December 2026",
+    "status": "0-PEC CST 2025 verified, 3-PCB Red-Team Gerbers",
+    "visual": "antenna",
+    "github": "https://github.com/csondurr/Quad-Port-Multi-Band-RHCP-GNSS-Antenna",
+    "summary": "An open-hardware multi-constellation GNSS antenna targeting survey-grade RTK/PPP performance across GPS L5, Galileo E5a, GPS L2, GLONASS G2, Galileo E6, BeiDou B3, Galileo E1, GPS L1, and GLONASS G1 (1.164–1.610 GHz) on three standard 2-layer 0.8 mm FR-4 PCBs (~$14.50 BOM, Ø290 × 43.7 mm, ~350 g). Replaces narrowband stacked patches and heavy CNC aluminum choke rings with a frequency-independent 4-arm 64° bowtie suspended 42 mm above an air-gap dual-band concentric EBG planar choke-ring (16× M3 brass vias), achieving 666 MHz continuous −15 dB active bandwidth (1.1344–1.8000 GHz), −17.81 dB worst-case active S11 (−30.47 dB best), 1.088–1.295 VSWR, and 95.6–96.7% radiation efficiency in CST Studio Suite 2025 with zero PEC.",
+    "metrics": [
+      { "value": "666 MHz", "label": "Continuous −15 dB active RHCP bandwidth (1.1344–1.8000 GHz)" },
+      { "value": "−17.81 to −30.47 dB", "label": "Active 4-port RHCP S11 across all GNSS bands (VSWR 1.088–1.295)" },
+      { "value": "95.6–96.7%", "label": "Radiation efficiency on lossy FR-4 (tan δ = 0.02, 0 PEC)" },
+      { "value": "~$14.50 / 350 g", "label": "3-PCB 0.8 mm FR-4 BOM & weight (Ø290 × 43.7 mm)" }
+    ],
+    "mission": "FREKDAL Quad-Port Multi-Band RHCP GNSS brings multi-constellation L5/L2/E6/L1/G1 choke-ring antenna engineering from $400–$1,500 CNC aluminum units down to a ~$14.50, 350 g open-hardware FR-4 assembly.",
+    "challenge": "Resonant stacked microstrip patches struggle to hold S11 < −15 dB across the full 32.2% GNSS span (1.164–1.610 GHz) on lossy FR-4 while introducing 8–10 mm inter-band phase center offset, and thin FR-4 EBG surfaces suffer from <1.5% stopband width.",
+    "formula": "S_act,1 = S11 − j S21 − S31 + j S41 ≤ −17.81 dB,   Z_bottom = 75² / (105–114 Ω) = 49.3–53.6 Ω",
+    "architecture": [
+      { "title": "PCB-3: Frequency-independent 4-arm 64° bowtie radiator (Ø132 mm, 0.8 mm FR-4)", "text": "Four 64° flare copper arms (R_in = 6.0 mm, R_out = 62.0 mm) etched on B.Cu (top FR-4 acts as weather radome) suspended 42 mm above ground on 4× M3 nylon standoffs deliver flat ~105 Ω active resistance across 1.13–1.80 GHz from a single radiating plane." },
+      { "title": "PCB-2: Air-suspended dual-band concentric EBG choke-ring (OD Ø282 / ID Ø132 mm)", "text": "Two concentric copper rings (inner L1 r = 68.0–95.5 mm, outer L2/L5 r = 98.0–138.8 mm) suspended at h = 10.0 mm via 16× M3 brass standoffs (L = 12.57 nH) create wideband TM0 surface-wave stopbands for multipath suppression." },
+      { "title": "PCB-1: Ø290 mm solid ground base & native 75 Ω RG-179 λg/4 coax feeds", "text": "Solid 1 oz copper ground with Ø3.2 mm antipads around 4 RF feed holes; four 42 mm 75 Ω RG-179 PTFE coax lines act as built-in quarter-wave transformers converting 105–114 Ω directly to 49.3–53.6 Ω at the bottom 90° sequential hybrid interface." },
+      { "title": "Embedded 0603 High-Q 2.1 pF series capacitive matching (C1–C4)", "text": "Four 2.1 pF C0G/NP0 capacitors (modeled with realistic Rs = 0.7 Ω, Q ≈ 80) directly at the bowtie feed junction cancel broadband inductive reactance across all GNSS constellations." }
+    ],
+    "methods": [
+      { "title": "Zero-PEC CST Studio Suite 2025 full-wave verification", "text": "Solved with 550,708 hexahedral PBA cells (−30 dB steady-state) using real 1 oz Annealed Copper (σ = 5.8×10^7 S/m), lossy FR-4 (εr = 4.3, tan δ = 0.02), and lossy 2.1 pF RLCSerial lumped capacitors." },
+      { "title": "C4 quad-port sequential phase synthesis", "text": "Evaluated full 4-port S-matrix under 0° / −90° / −180° / −270° excitation, confirming −19.46 dB (L5), −27.50 dB (L2), −26.66 dB (E6), −19.20 dB (L1), and −21.21 dB (G1) active return loss." },
+      { "title": "Independent Red-Team RS-274X Gerber audit", "text": "Verified complete 9-layer Gerber+Drill packages (F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, Edge.Cuts, PTH/NPTH drills) with Ø3.2 mm antipads, Ø6.2 mm brass standoff mask openings, and properly rotated 0603 pads." }
+    ],
+    "results": [
+      "Achieved 666 MHz continuous −15 dB active RHCP bandwidth (1.1344–1.8000 GHz) with worst-case −17.81 dB S11 and 1.088–1.295 VSWR across 1.164–1.610 GHz.",
+      "Verified 95.6–96.7% radiation efficiency and 94.0–96.6% active total efficiency on lossy 0.8 mm FR-4 with zero PEC and lossy 0603 matching capacitors.",
+      "Resolved the 105 Ω antenna-to-50 Ω feed transition cleanly via 4× 42 mm 75 Ω RG-179 native quarter-wave coax transformers (49.3–53.6 Ω).",
+      "Released 3 Red-Team audited FREKDAL Gerber ZIPs, CST 2025 model, parametric Python scripts, full BOM, and step-by-step assembly/VNA/RTK test guide on GitHub."
+    ],
+    "limitations": [
+      "1D active S11, VSWR, impedance, and radiation efficiency are full-wave verified in CST 2025; 3D RHCP farfield (Gain, AR, XPD, FBR), Phase Center (PCO/PCV), feed-network co-simulation under S21 mutual coupling, and EBG ablation benchmarks are documented as pending design targets.",
+      "Physical VNA S11 and open-sky RTK-GNSS baseline repeatability tests after PCB fabrication are the next experimental milestone."
+    ],
+    "tools": ["CST Studio Suite 2025", "Python", "RS-274X Gerbers", "EBG Choke-Ring", "GNSS L1/L2/L5", "4-Arm Bowtie", "RHCP", "0.8 mm FR4"],
+    "related": ["lband-antenna", "serrated-yagi-uda", "5g-wideslot-mimo-antenna-fr4"]
+  },
+  {
+    "order": 28,
+    "id": "PRJ-28",
+    "slug": "serrated-yagi-uda",
+    "title": "FREKDAL Serrated-Yagi-Uda",
+    "subtitle": "146 / 435 MHz Dual-Band Corrugated Slow-Wave Cross-PCB Handheld Satellite Antenna with 10 W+ Diplexer",
+    "category": "Satellite & VHF/UHF Antennas",
+    "group": "antenna",
+    "period": "December 2026",
+    "status": "0-PEC CST 2025 verified, Gerbers & IP65 CAD",
+    "visual": "antenna",
+    "github": "https://github.com/csondurr/Serrated-Yagi-Uda",
+    "summary": "An open-hardware, handheld dual-band 146 MHz (2 m) / 435 MHz (70 cm) amateur radio and LEO satellite Yagi-Uda antenna engineered on standard 1.6 mm FR-4 PCB for $5.78 unit BOM (at 100 pcs, ~40× lower than $180–$230 commercial kits). Combines periodic comb-loaded slow-wave serrated 146 MHz copper elements (~23% shorter wingspan, 74.2 cm driven element, 92.54% radiation efficiency), a 90° orthogonal slot-and-tab Cross-PCB 435 MHz OWA array (−77.9 dB / −74.4 dB band-to-band isolation), printed Hairpin (Beta) matches, an integrated 10 W+ 4-component Butterworth diplexer behind a single SMA port, and a torque-balanced (~0.1 N·m) 3D-printable IP65 weatherproof hub & CG pistol grip (~415 g total).",
+    "metrics": [
+      { "value": "8.33 / 6.34 dBi", "label": "Directivity / gain at 146 MHz (7.87 dBi realized) & 435 MHz" },
+      { "value": "−77.9 / −74.4 dB", "label": "Band-to-band isolation via 90° orthogonal Cross-PCB" },
+      { "value": "92.54% / −23%", "label": "146 MHz radiation efficiency on FR-4 & wingspan reduction" },
+      { "value": "$5.78 / 415 g", "label": "Unit BOM (@ 100 pcs) & torque-balanced handheld weight" }
+    ],
+    "mission": "FREKDAL Serrated-Yagi-Uda gives LEO satellite operators, SOTA/POTA hikers, and EMCOMM responders a $5.78, 35 cm flat-packable, single-SMA handheld 2 m / 70 cm Yagi with zero wrist fatigue and an integrated 10 W+ diplexer.",
+    "challenge": "Standard 146 MHz Yagis are ~1 m wide, nose-heavy, and suffer from severe 3rd-harmonic (435/145 = 3.00) coupling when co-planar with 435 MHz elements, while pure meander shortening collapses radiation efficiency on lossy FR-4.",
+    "formula": "β L = (ω / v_p) L,   g_slot = 6.0 mm >> h_FR4 = 1.6 mm ⇒ η_rad = 92.54%,   |S21| = −77.9 / −74.4 dB",
+    "architecture": [
+      { "title": "Corrugated slow-wave (comb-loaded) 146 MHz FR-4 elements", "text": "A 6.0 mm straight central copper spine preserves unidirectional radiating currents while periodic 18.0 mm perpendicular teeth (6 mm tooth, 6 mm air slot >> 1.6 mm FR-4) lower phase velocity, cutting wingspan by ~23% (74.2 cm) with <0.20 dB dielectric loss and 92.54% radiation efficiency." },
+      { "title": "90° orthogonal slot-and-tab Cross-PCB 435 MHz OWA array", "text": "Interlocking orthogonal 1.6 mm FR-4 planes eliminate 3rd-harmonic 146/435 MHz coupling (−77.9 dB / −74.4 dB isolation) and naturally mitigate LEO satellite Faraday rotation and spin fading." },
+      { "title": "Printed Hairpin (Beta) matches & integrated 10 W+ Butterworth diplexer", "text": "Eliminates fragile gamma matches and bulky $50 external diplexer boxes; a 4-component Butterworth diplexer sits inside the boom behind a single 50 Ω SMA connector with 5.5 MHz (2 m) and 18.0 MHz (70 cm) impedance bandwidth." },
+      { "title": "Torque-balanced IP65 weatherproof hub & CG pistol grip (CAD)", "text": "3D-printable 220×220 mm bed-compatible grip placed at the Center of Gravity (x = 305–355 mm, ~0.1 N·m wrist torque) with 35/58 mm RF hand clearance, fiberglass spar sockets, and 35 cm flat-pack disassembly." }
+    ],
+    "methods": [
+      { "title": "Zero-PEC CST Studio Suite 2025 full-wave simulation", "text": "Verified with real finite-conductivity copper and lossy 1.6 mm FR-4 across both 146 MHz (S11 = −20.31 dB, 8.33 dBi directivity, 7.87 dBi realized gain) and 435 MHz (6.34 dBi gain, 18.0 MHz BW)." },
+      { "title": "Integrated 10 W+ diplexer & power handling design", "text": "Synthesized a low-loss 4-component Butterworth diplexer directly on the boom PCB to combine 2 m and 70 cm onto a single SMA feed without external jumpers." },
+      { "title": "Red-Team verified Gerber, PDF & weatherproof CAD release", "text": "Published dual-panel RS-274X Gerbers, vector technical drawing PDF, 3D-printable IP65 hub/grip STL/STEP CAD, $5.78 BOM, and IEEE Std 149-2021 NanoVNA acceptance test procedure." }
+    ],
+    "results": [
+      "Achieved 8.33 dBi directivity (7.87 dBi realized gain), −20.31 dB return loss, 5.5 MHz bandwidth, and 92.54% radiation efficiency at 146 MHz with ~23% shorter wingspan (74.2 cm).",
+      "Achieved 6.34 dBi gain, 18.0 MHz bandwidth, and −77.9 dB / −74.4 dB band-to-band isolation via 90° orthogonal Cross-PCB 435 MHz integration.",
+      "Reduced total handheld system weight to ~415 g (~0.1 N·m CG wrist torque), 35 cm flat-pack length, and $5.78 unit BOM at 100 pcs.",
+      "Published complete CST 2025 model, Gerbers, vector technical drawing PDF, IP65 3D CAD, IEEE manufacturing report, and NanoVNA test guide on GitHub."
+    ],
+    "limitations": [
+      "Full-wave EM performance and integrated diplexer response are verified in CST Studio Suite 2025 with zero PEC and lossy FR-4; physical NanoVNA S11 and live LEO satellite pass reception tests after PCB fabrication are the next milestone."
+    ],
+    "tools": ["CST Studio Suite 2025", "Slow-Wave Yagi-Uda", "146/435 MHz", "Cross-PCB", "10 W+ Diplexer", "RS-274X Gerbers", "IP65 3D CAD", "1.6 mm FR4"],
+    "related": ["quad-port-multi-band-rhcp-gnss-antenna", "lband-antenna", "vhf-uhf-15w-pa"]
   }
 ];

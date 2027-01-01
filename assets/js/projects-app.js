@@ -111,6 +111,20 @@
       source: "https://github.com/csondurr/LBand-Antenna",
       position: "center"
     },
+    "quad-port-multi-band-rhcp-gnss-antenna": {
+      src: "/assets/images/projects/quad-port-multi-band-rhcp-gnss-antenna/cover.jpg",
+      alt: "FREKDAL Quad-Port Multi-Band RHCP GNSS antenna prototype with 4-arm 64° bowtie and dual-band concentric EBG choke-ring on 0.8 mm FR-4",
+      credit: "Cem Sondur · FREKDAL Quad-Port GNSS archive",
+      source: "https://github.com/csondurr/Quad-Port-Multi-Band-RHCP-GNSS-Antenna",
+      position: "center"
+    },
+    "serrated-yagi-uda": {
+      src: "/assets/images/projects/serrated-yagi-uda/cover.jpg",
+      alt: "FREKDAL Serrated-Yagi-Uda 146/435 MHz dual-band slow-wave Cross-PCB handheld satellite antenna with integrated 10 W+ diplexer",
+      credit: "Cem Sondur · FREKDAL Serrated-Yagi-Uda archive",
+      source: "https://github.com/csondurr/Serrated-Yagi-Uda",
+      position: "center"
+    },
     "cem-computable-electromagnetic-medium": {
       src: "https://commons.wikimedia.org/wiki/Special:FilePath/Split-ring_resonator_array_10K_sq_nm.jpg?width=1400",
       alt: "Physical split-ring resonator metamaterial array constructed on fiberglass circuit boards",

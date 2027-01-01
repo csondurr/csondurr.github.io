@@ -66,5 +66,23 @@ window.PROJECT_MATH={"engram":{"c":"\\mathbf e=\\mathbf H\\mathbf a,\\qquad a_n\
     "\\eta_{\\rm rad}=\\frac{P_{\\rm rad}}{P_{\\rm acc}}=90.6\\text{--}94.2\\%,\\qquad \\left|\\frac{P_{\\rm acc}-P_{\\rm rad}-P_{\\rm loss}}{P_{\\rm acc}}\\right|\\le 0.08\\%",
     "G_{\\rm sys}=G_{\\rm core}-{\\rm IL}_{\\rm feed}=7.59\\text{--}8.66\\,{\\rm dBic}\\;({\\rm IL}_{\\rm feed}=1.33\\,{\\rm dB})"
   ]
+},
+"quad-port-multi-band-rhcp-gnss-antenna":{
+  "c":"S_{{\\rm act},1}(f)=S_{11}-jS_{21}-S_{31}+jS_{41}\\le -17.81\\,{\\rm dB},\\qquad {\\rm BW}_{-15\\,{\\rm dB}}=666\\,{\\rm MHz}",
+  "e":[
+    "Z_{\\rm bottom}=\\frac{Z_{0,{\\rm RG179}}^2}{Z_{\\rm ant}}=\\frac{75^2}{105\\text{--}114\\,\\Omega}=49.3\\text{--}53.6\\,\\Omega\\;(@\\,L_{\\rm coax}=42\\,{\\rm mm}\\approx\\lambda_g/4)",
+    "L_{\\rm EBG}=\\mu_0 h_{\\rm EBG}=12.57\\,{\\rm nH}\\;(h_{\\rm EBG}=10.0\\,{\\rm mm},\\;16\\times{\\rm M3\\;brass\\;vias})",
+    "\\eta_{\\rm rad}=95.6\\text{--}96.7\\%,\\qquad \\eta_{\\rm tot}=\\eta_{\\rm rad}(1-|S_{\\rm act}|^2)=94.0\\text{--}96.6\\%",
+    "{\\rm VSWR}_{\\rm act}=\\frac{1+|S_{\\rm act}|}{1-|S_{\\rm act}|}=1.088\\text{--}1.295\\;(1.164\\text{--}1.610\\,{\\rm GHz})"
+  ]
+},
+"serrated-yagi-uda":{
+  "c":"v_p<c_0\\implies L_{\\rm 146}=74.2\\,{\\rm cm}\\;(-23\\%\\;{\\rm wingspan}),\\qquad G_{\\rm 146/435}=8.33\\,/\\,6.34\\,{\\rm dBi}",
+  "e":[
+    "\\beta L=\\frac{\\omega}{v_p}L,\\qquad g_{\\rm slot}=6.0\\,{\\rm mm}\\gg h_{\\rm FR4}=1.6\\,{\\rm mm}\\implies \\eta_{\\rm rad,146}=92.54\\%",
+    "|S_{21}|_{146/435}=-77.9\\,{\\rm dB}\\;/\\;-74.4\\,{\\rm dB}\\;({\\rm 90^\\circ\\;orthogonal\\;Cross\\text{-}PCB\\;isolation})",
+    "{\\rm BW}_{146}=5.5\\,{\\rm MHz}\\;(S_{11}=-20.31\\,{\\rm dB}),\\qquad {\\rm BW}_{435}=18.0\\,{\\rm MHz}",
+    "\\tau_{\\rm wrist}\\approx 0.1\\,{\\rm N\\cdot m}\\;({\\rm CG\\;pistol\\;grip\\;@\\;}x=305\\text{--}355\\,{\\rm mm},\\;m\\approx 415\\,{\\rm g})"
+  ]
 }
 };

@@ -35,3 +35,6 @@ https://csondurr.github.io/projects/minibda-rf-r2/
 
 https://csondurr.github.io/projects/openvnf-18g/
 https://csondurr.github.io/projects/lband-antenna/
+
+https://csondurr.github.io/projects/quad-port-multi-band-rhcp-gnss-antenna/
+https://csondurr.github.io/projects/serrated-yagi-uda/

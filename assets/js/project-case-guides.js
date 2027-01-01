@@ -228,5 +228,31 @@ window.PROJECT_CASE_GUIDES = Object.freeze({
   "math": "Air-cavity inductance expands AMC ±90° phase bandwidth to 32.4% while keeping dielectric loss under 0.65 dB, and the 168×168×18 mm shallow cavity drives aperture efficiency near the 10.13 dBi uniform limit.",
   "evidence": "5 full-wave CST Studio 2025 models with results, 4 JLCPCB Gerber+Drill ZIPs, 5-page vector PDF, Python build/co-sim scripts, and BOM/assembly guide",
   "caution": "Core 3D EM metrics are verified in CST 2025 with 0 PEC and lossy FR-4, while SMD feed-network effects are evaluated via datasheet co-simulation; physical VNA S11 and Spinning-Linear AR measurements after PCB fabrication are the next step."
+},
+"quad-port-multi-band-rhcp-gnss-antenna": {
+  "question": "How can a ~$14.50 open-hardware GNSS antenna on lossy 0.8 mm FR-4 achieve continuous < -15 dB active return loss and >95% radiation efficiency across all L5, L2, E6, L1, and G1 bands without PEC?",
+  "plain": "FREKDAL replaces narrowband stacked patches and heavy CNC aluminum choke rings with a frequency-independent 4-arm 64° bowtie suspended 42 mm above a dual-band concentric air-gap EBG choke-ring, fed via four 42 mm 75 Ω RG-179 native quarter-wave transformers.",
+  "steps": [
+    "Model the 3-PCB air-gap 4-arm 64° bowtie + 16-via dual-band EBG choke-ring in CST 2025 with zero PEC (1 oz annealed copper, lossy FR-4 tan δ = 0.02, lossy 2.1 pF Rs = 0.7 Ω 0603 SMD capacitors)",
+    "Verify 666 MHz continuous -15 dB active RHCP bandwidth (1.1344–1.8000 GHz), worst-case S11 = -17.81 dB, VSWR 1.088–1.295, and 95.6–96.7% radiation efficiency",
+    "Resolve the 105 Ω antenna-to-50 Ω feed transition cleanly using 4× 42 mm 75 Ω RG-179 PTFE coax lines as built-in λg/4 impedance transformers (75²/105–114 ≈ 49.3–53.6 Ω)",
+    "Pass an independent Red-Team Gerber audit and release 3 JLCPCB-ready FREKDAL Gerber ZIPs (F.Cu, B.Cu, F.Mask, B.Mask, SilkS, Edge.Cuts, PTH/NPTH drills) and full assembly guide"
+  ],
+  "math": "Single-plane 64° bowtie geometry produces flat ~105 Ω resistance across 1.13–1.80 GHz; air suspension keeps >95% of electric field out of lossy FR-4; and 42 mm 75 Ω RG-179 coax natively transforms 105 Ω to ~50 Ω.",
+  "evidence": "Zero-PEC CST Studio Suite 2025 3D model, parametric Python build/matching scripts, full 1D electrical audit JSON, 3 Red-Team audited FREKDAL Gerber ZIPs, BOM, and VNA/RTK test protocol",
+  "caution": "1D active S11, VSWR, and radiation efficiency are full-wave verified in CST 2025; 3D RHCP farfield (Gain, AR, XPD, FBR), Phase Center (PCO/PCV), feed-network co-simulation, and EBG ablation benchmarks are documented as pending design targets."
+},
+"serrated-yagi-uda": {
+  "question": "How can a handheld 146/435 MHz LEO satellite Yagi-Uda antenna cut 2 m wingspan by 23%, integrate a 10 W+ diplexer, and cost $5.78 to build on standard 1.6 mm FR-4?",
+  "plain": "FREKDAL etches comb-loaded slow-wave serrated 146 MHz elements and a 90° orthogonal 435 MHz Cross-PCB OWA array onto standard 1.6 mm FR-4, integrating printed Hairpin matches, a 4-component 10 W+ Butterworth diplexer, and a CG-balanced 3D-printable IP65 pistol grip.",
+  "steps": [
+    "Design periodic 18 mm comb-loaded slow-wave 146 MHz FR-4 elements (6 mm spine, 6 mm slot >> 1.6 mm FR-4) to shrink driven wingspan to 74.2 cm (-23%) while preserving 92.54% radiation efficiency",
+    "Pair with a 90° orthogonal slot-and-tab 435 MHz Cross-PCB Yagi array achieving -77.9 dB / -74.4 dB band-to-band isolation and eliminating 3rd-harmonic coupling",
+    "Verify 8.33 dBi / 6.34 dBi gain, -20.31 dB return loss, and 5.5 MHz / 18.0 MHz bandwidths in CST Studio Suite 2025 with zero PEC and real lossy FR-4",
+    "Integrate a 10 W+ 4-component Butterworth diplexer behind a single SMA port and release full Gerbers, vector technical drawing PDF, IP65 CAD, and IEEE Std 149-2021 NanoVNA test guide"
+  ],
+  "math": "Periodic comb teeth lower phase velocity vp along the 146 MHz elements while wide 6 mm air slots keep >94% of electric field in air (<0.20 dB dielectric loss), and orthogonal Cross-PCB polarization suppresses 3rd-harmonic coupling below -74 dB.",
+  "evidence": "Zero-PEC CST Studio Suite 2025 model, dual-panel RS-274X Gerbers, vector technical drawing PDF, 3D-printable IP65 hub/grip CAD, $5.78 BOM, and Red Team verification record",
+  "caution": "Full-wave EM performance and diplexer response are verified in CST 2025 with lossy FR-4 and zero PEC; physical NanoVNA S11 and live LEO satellite pass measurements after fabrication are the next milestone."
 }
 });
